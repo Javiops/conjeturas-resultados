@@ -1,0 +1,24 @@
+{
+  "N": 6,
+  "convenio": "celdas (p,q) con p = columna (exponente de x), q = fila (exponente de y); GH_lambda = span de todas las derivadas parciales de Delta_lambda = det[x_i^{p_j} y_i^{q_j}]",
+  "bigrado": [1, 2],
+  "terna": {"X": [3, 3], "Y": [2, 2, 2], "Z": [4, 1, 1]},
+  "dimensiones_exactas_sobre_Q": {
+    "dim GH_(3,3)^(1,2)": 35,
+    "dim GH_(2,2,2)^(1,2)": 55,
+    "dim GH_(4,1,1)^(1,2)": 40,
+    "dim (X+Y+Z)^(1,2)": 64,
+    "dim espacio ambiente de monomios usado": 126
+  },
+  "violacion": {
+    "dim X ∩ (Y+Z)": 35,
+    "dim (X∩Y) + (X∩Z)": 26,
+    "otras_permutaciones": {
+      "Y∩(X+Z) vs (Y∩X)+(Y∩Z)": [50, 41],
+      "Z∩(X+Y) vs (Z∩X)+(Z∩Y)": [40, 31]
+    }
+  },
+  "lectura": "Si existiera una base B de R_6 tal que cada GH_lambda esta generado por B∩GH_lambda, entonces X∩(Y+Z) = (X∩Y)+(X∩Z) para X,Y,Z en la familia. En la componente de bigrado (x-grado 1, y-grado 2) se tiene dim X∩(Y+Z) = 35 ≠ 26 = dim (X∩Y)+(X∩Z). Calculado con aritmetica racional exacta (exacto.py; todas las derivadas enteras de Delta_lambda, eliminacion con Fraction). Por la simetria x<->y + transposicion, lo mismo ocurre en el bigrado (2,1) con las transpuestas.",
+  "otros_bigrados_fallidos_mod_p": [[1, 2], [1, 3], [2, 2], [2, 3]],
+  "ternas_fallidas_mod_p_en_(1,2)": [[[4,1,1],[3,3],[2,2,2]], [[3,3],[3,1,1,1],[2,2,2]], [[3,3],[2,2,2],[2,1,1,1,1]]]
+}

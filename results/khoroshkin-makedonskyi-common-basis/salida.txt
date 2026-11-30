@@ -1,0 +1,17 @@
+Objeto: N=6, bigrado=(1, 2), X=(3, 3), Y=(2, 2, 2), Z=(4, 1, 1)
+Hipotesis: N entero >= 1, X, Y, Z particiones de N distintas, bigrado en Z_>=0^2: OK
+GH_(3, 3): deg(Delta)=(x:6, y:3), 720 monomios; dim componente (1, 2) = 35 (cadena = fuerza bruta, ambas vias x/y coinciden, S_N-estable)
+GH_(2, 2, 2): deg(Delta)=(x:3, y:6), 720 monomios; dim componente (1, 2) = 55 (cadena = fuerza bruta, ambas vias x/y coinciden, S_N-estable)
+GH_(4, 1, 1): deg(Delta)=(x:6, y:3), 720 monomios; dim componente (1, 2) = 40 (cadena = fuerza bruta, ambas vias x/y coinciden, S_N-estable)
+dim total GH_(3, 3) = 720 (N! = 720), simetria de Hilbert: True
+dim total GH_(2, 2, 2) = 720 (N! = 720), simetria de Hilbert: True
+dim total GH_(4, 1, 1) = 720 (N! = 720), simetria de Hilbert: True
+monomios usados: 126 (espacio ambiente de bigrado (1, 2): 126)
+X∩(Y+Z): dim = 35;  (X∩Y)+(X∩Z): dim = 26 [dim X∩Y = 26, dim X∩Z = 16, dim Y+Z = 64, dim X+Y+Z = 64]
+Y∩(X+Z): dim = 50;  (Y∩X)+(Y∩Z): dim = 41 [dim Y∩X = 26, dim Y∩Z = 31, dim X+Z = 59, dim Y+X+Z = 64]
+Z∩(X+Y): dim = 40;  (Z∩X)+(Z∩Y): dim = 31 [dim Z∩X = 16, dim Z∩Y = 31, dim X+Y = 64, dim Z+X+Y = 64]
+Argumento: si existiera una base B con cada GH_lambda = span(B ∩ GH_lambda), sumas e intersecciones
+de la familia corresponderian a uniones e intersecciones de subconjuntos de B, y por tanto
+X∩(Y+Z) = (X∩Y)+(X∩Z). Como todos son bigraduados, la identidad deberia valer en cada bigrado.
+El calculo se hace sobre Q; las dimensiones de sumas/intersecciones no cambian al extender a C.
+VEREDICTO: CONFIRMADO

@@ -1,0 +1,4 @@
+import Conjeturas.Arxiv26110274901.Enunciado
+import Conjeturas.Arxiv26110274901.EnunciadoB
+import Conjeturas.Arxiv26110274901.Equivalencia
+import Conjeturas.Arxiv26110274901.Resultado

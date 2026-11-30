@@ -1,0 +1,25 @@
+# Open conjectures settled with AI agents, verified in Lean
+
+Counterexamples and proofs for open conjectures from recent papers (mostly combinatorics and algebraic
+combinatorics). The results are found by AI agents (Claude), and nothing here relies on trusting them. Every
+counterexample is recomputed from scratch by an independent verifier with exact arithmetic. The statement is
+formalized in Lean 4 twice, independently, and the two versions are proved equivalent. Then the result is proved
+in Lean using only the standard axioms.
+
+Maintained by Javier Andrés García Martínez with Claude agents. This is verification by agents and by Lean, not
+peer review. Corrections and reports of earlier resolutions are welcome as issues.
+
+[How results are verified](docs/verification.md) · [Building the Lean files](lean/)
+
+## Results
+
+| Problem | Result | Lean verification status |
+| :--- | :--- | :---: |
+| **1.** [Khoroshkin–Makedonskyi’s common-basis conjecture for Garsia–Haiman modules](results/khoroshkin-makedonskyi-common-basis/) | Disproved (N = 6) | ✅ |
+
+| | Meaning |
+| :---: | :--- |
+| ✅ | Lean with standard axioms only, and the statement formalized twice independently with a Lean proof that both versions are equivalent |
+| 🟡 | Lean, but using `native_decide`, or without the equivalence of the two formalizations |
+| 🟢 | Counterexample confirmed by an independent exact-arithmetic script, no Lean yet |
+| ⬜ | Checked by agents only |
