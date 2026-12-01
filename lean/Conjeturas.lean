@@ -2,3 +2,7 @@ import Conjeturas.Arxiv26110274901.Enunciado
 import Conjeturas.Arxiv26110274901.EnunciadoB
 import Conjeturas.Arxiv26110274901.Equivalencia
 import Conjeturas.Arxiv26110274901.Resultado
+import Conjeturas.Arxiv26104203801.Enunciado
+import Conjeturas.Arxiv26104203801.EnunciadoB
+import Conjeturas.Arxiv26104203801.Equivalencia
+import Conjeturas.Arxiv26104203801.Resultado

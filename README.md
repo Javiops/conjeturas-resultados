@@ -16,6 +16,7 @@ peer review. Corrections and reports of earlier resolutions are welcome as issue
 | Problem | Result | Lean verification status |
 | :--- | :--- | :---: |
 | **1.** [Khoroshkin–Makedonskyi’s common-basis conjecture for Garsia–Haiman modules](results/khoroshkin-makedonskyi-common-basis/) | Disproved (N = 6) | ✅ |
+| **2.** [De Loera–McAllister’s Ehrhart-positivity conjecture for stretched Clebsch–Gordan coefficients](results/de-loera-mcallister-ehrhart-positivity/) | Disproved (type C₃) | ✅ |
 
 | | Meaning |
 | :---: | :--- |

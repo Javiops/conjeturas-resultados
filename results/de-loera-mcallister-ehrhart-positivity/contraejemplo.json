@@ -1,0 +1,110 @@
+{
+ "algebra": "sp_6 = tipo C_3 (numeracion de Bourbaki: alpha_1=e1-e2, alpha_2=e2-e3, alpha_3=2e3 larga)",
+ "convencion_pesos": "etiquetas de Dynkin (coeficientes en los pesos fundamentales omega_1, omega_2, omega_3); omega_k = e1+...+ek",
+ "lambda": [
+  0,
+  1,
+  2
+ ],
+ "nu": [
+  2,
+  2,
+  1
+ ],
+ "mu": [
+  0,
+  0,
+  3
+ ],
+ "lambda_particion": [
+  3,
+  3,
+  2
+ ],
+ "nu_particion": [
+  5,
+  3,
+  1
+ ],
+ "mu_particion": [
+  3,
+  3,
+  3
+ ],
+ "lambda_mas_nu_menos_mu_en_red_de_raices": true,
+ "dimensiones": {
+  "V_lambda": 594,
+  "V_nu": 5460,
+  "V_mu": 330
+ },
+ "c(t)=c_{t lambda, t nu}^{t mu}, t=1..18": [
+  0,
+  3,
+  1,
+  6,
+  3,
+  10,
+  6,
+  15,
+  10,
+  21,
+  15,
+  28,
+  21,
+  36,
+  28,
+  45,
+  36,
+  55
+ ],
+ "cuasipolinomio_periodo_2": {
+  "t par": "t^2/8 + 3t/4 + 1 = (t+2)(t+4)/8",
+  "t impar": "t^2/8 + 0*t - 1/8 = (t^2-1)/8"
+ },
+ "violacion": "el constituyente de t impar tiene coeficiente constante -1/8 < 0",
+ "argumento_riguroso_independiente_del_periodo": "c(1)=0, c(2)=3>0, c(3)=1>0. Por la propiedad de semigrupo, c(t)>0 para todo t>=2. Para cualquier periodo p, el constituyente f de la clase t=1 mod p cumple f(1)=c(1)=0 y f(1+p)=c(1+p)>0; luego f no es nulo y la suma de sus coeficientes es f(1)=0: algun coeficiente es negativo.",
+ "metodos": [
+  "Brauer-Klimyk + Freudenthal",
+  "Kostant (funcion de particion) dentro de Klimyk, doble suma sobre W",
+  "cristales de Kashiwara (tableaux de Kashiwara-Nakashima)"
+ ],
+ "valores_triple_verificados_t=1..4": {
+  "1": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "2": [
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "3": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "4": [
+   6,
+   6,
+   6,
+   6,
+   6
+  ]
+ },
+ "como_leer": "Las columnas de valores_triple_verificados son: M1 Klimyk+Freudenthal, M1 con los papeles permutados, M2 Kostant/Steinberg, M3 cristales, M3 con los papeles permutados. c(t) es la multiplicidad de V_{t mu} en V_{t lambda} (x) V_{t nu}.",
+ "otros_ejemplos": [
+  {"algebra": "so_9 = tipo B_4 (Bourbaki, alpha_4 = e4 corta)", "lambda": [1, 0, 1, 0], "nu": [1, 1, 1, 0], "mu": [1, 1, 2, 0],
+   "c(1),c(2),c(3)": [0, 9, 1], "verificado_con": "M1 (dos ordenaciones) y M2; mismo argumento de semigrupo"},
+  {"algebra": "sp_6 = tipo C_3, familia", "lambda": [0, 1, 2], "nu": "[2, 2, a], a = 1..6", "mu": "[0, 0, a+2]",
+   "c(t), t=1..10": [0, 3, 1, 6, 3, 10, 6, 15, 10, 21], "verificado_con": "M1 (a = 1..6); M1, M2 y M3 para a = 1; M1 y M2 para a = 2 en t = 1..3"},
+  {"algebra": "sp_8 = tipo C_4", "lambda": [0, 0, 1, 1], "nu": [0, 0, 1, 1], "mu": [0, 2, 0, 1],
+   "c(1),c(2),c(3)": [0, 6, 2], "verificado_con": "solo M1 (candidato adicional, no recomprobado)"}
+ ]
+}

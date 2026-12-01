@@ -1,0 +1,136 @@
+
+==============================================================================
+1. Carga del objeto (solo se usa su descripción, no sus números)   [t = 0.0 s]
+==============================================================================
+Claves del JSON: ['algebra', 'convencion_pesos', 'lambda', 'nu', 'mu', 'lambda_particion', 'nu_particion', 'mu_particion', 'lambda_mas_nu_menos_mu_en_red_de_raices', 'dimensiones', 'c(t)=c_{t lambda, t nu}^{t mu}, t=1..18', 'cuasipolinomio_periodo_2', 'violacion', 'argumento_riguroso_independiente_del_periodo', 'metodos', 'valores_triple_verificados_t=1..4', 'como_leer', 'otros_ejemplos']
+algebra            : sp_6 = tipo C_3 (numeracion de Bourbaki: alpha_1=e1-e2, alpha_2=e2-e3, alpha_3=2e3 larga)
+convencion_pesos   : etiquetas de Dynkin (coeficientes en los pesos fundamentales omega_1, omega_2, omega_3); omega_k = e1+...+ek
+
+==============================================================================
+2. Hipótesis de la conjetura sobre el objeto   [t = 0.0 s]
+==============================================================================
+[ok] 'sp_6' coincide con tipo C_3 (sp_{2n}, n = 3)
+[ok] raíces simples declaradas = Bourbaki: [[1, -1, 0], [0, 1, -1], [0, 0, 2]]
+[ok] |W| = 48 = 48; ε(w) = (-1)^ℓ(w) = det(w) para todo w
+[ok] raíces = {±e_i±e_j, ±2e_i}: 18 raíces, 9 positivas
+[ok] Cartan = [[2, -1, 0], [-1, 2, -1], [0, -2, 2]]; diagrama de Dynkin conexo (networkx); Gram definida positiva (menores [2, 3, 4]) => álgebra simple de tipo finito
+[ok] |α_i|^2 = [Fraction(2, 1), Fraction(2, 1), Fraction(4, 1)]: una única raíz simple larga (la última), 2n = 6 raíces largas => tipo C_3 (no B_3)
+[ok] dim g = 21 = n(2n+1) = dim sp_6
+[ok] pesos fundamentales ω_k = [(1, 0, 0), (1, 1, 0), (1, 1, 1)] (coincide con la convención declarada ω_k = e1+...+ek)
+[ok] ρ = (3, 2, 1) = semisuma de raíces positivas = Σ ω_k
+[ok] W actúa en coordenadas ε exactamente como las 48 permutaciones con signo
+[ok] λ = (0, 1, 2), ν = (2, 2, 1), μ = (0, 0, 3): etiquetas de Dynkin enteras >= 0 => pesos dominantes enteros
+    λ = (0, 1, 2) (Dynkin)  ->  (3, 3, 2) (coordenadas ε)   [JSON lambda_particion = [3, 3, 2]: coherente]
+    ν = (2, 2, 1) (Dynkin)  ->  (5, 3, 1) (coordenadas ε)   [JSON nu_particion = [5, 3, 1]: coherente]
+    μ = (0, 0, 3) (Dynkin)  ->  (3, 3, 3) (coordenadas ε)   [JSON mu_particion = [3, 3, 3]: coherente]
+    λ+ν-μ = (5, 3, 0) (ε), coordenadas en raíces simples ('5', '8', '4'): en la red de raíces; en Q_+: True
+    (pertenecer a la red de raíces no es hipótesis de la conjetura; se informa por completitud)
+    dim V_λ = 594, dim V_ν = 5460, dim V_μ = 330 (Weyl, dos implementaciones; el JSON declara {'V_lambda': 594, 'V_nu': 5460, 'V_mu': 330})
+Todas las hipótesis se cumplen: g = sp_6 simple de tipo clásico C_3; λ, ν, μ dominantes enteros.
+
+==============================================================================
+3. Controles de la maquinaria con resultados conocidos   [t = 0.0 s]
+==============================================================================
+[ok] sp_6: V_ω1 ⊗ V_ω1 = V_2ω1 ⊕ V_ω2 ⊕ V_0   (6·6 = 21 + 14 + 1)
+[ok] sp_6: V_ω1 ⊗ V_ω2 = V_ω1+ω2 ⊕ V_ω3 ⊕ V_ω1   (6·14 = 64 + 14 + 6)
+[ok] G_2: 7⊗7 = 1+7+14+27 y 7⊗14 = 7+27+64 (en particular 14 ⊄ 7⊗14)
+[ok] función de partición de Kostant (PD) = enumeración directa en la caja (2, 3, 2)
+     raíces positivas en coordenadas simples: [(0, 2, 1), (0, 1, 1), (0, 1, 0), (0, 0, 1), (1, 2, 1), (1, 1, 1), (1, 1, 0), (1, 0, 0), (2, 2, 1)]
+[ok] tablas de King: dimensiones de V_ω1, V_ω2, V_ω3, V_2ω1+ω2 = fórmula de Weyl
+
+==============================================================================
+4. c(t) = c_{tλ,tν}^{tμ} para t = 1..4 por los métodos M1, M2, M3, M4   [t = 0.0 s]
+==============================================================================
+Tabla de Kostant en la caja (90, 144, 72) (coordenadas simples) calculada en 0.1 s
+[ok] tabla grande = enumeración directa en (2, 3, 2) y = recursión independiente en [(5, 8, 4), (10, 16, 8), (15, 24, 12), (30, 48, 24), (7, 3, 11), (31, 50, 20)] (p. ej. K(5, 8, 4) = 353)
+t = 1:  tλ = (3, 3, 2), tν = (5, 3, 1), tμ = (3, 3, 3)  (ε);  dims 594, 5460, 330
+     M1 = 0, M2 = 0, M3 = 0, M4 = 0
+     M1 con los 6 órdenes: {'c_{λν}^{μ}': 0, 'c_{λμ}^{ν}': 0, 'c_{νλ}^{μ}': 0, 'c_{νμ}^{λ}': 0, 'c_{μλ}^{ν}': 0, 'c_{μν}^{λ}': 0}
+     [ok] King = Freudenthal en todos los pesos dominantes; χ_tμ·∏(1-x^-α) = alternante de Weyl (48 términos ±1)
+t = 2:  tλ = (6, 6, 4), tν = (10, 6, 2), tμ = (6, 6, 6)  (ε);  dims 18564, 400400, 5712
+     M1 = 3, M2 = 3, M3 = 3, M4 = 3
+     M1 con los 6 órdenes: {'c_{λν}^{μ}': 3, 'c_{λμ}^{ν}': 3, 'c_{νλ}^{μ}': 3, 'c_{νμ}^{λ}': 3, 'c_{μλ}^{ν}': 3, 'c_{μν}^{λ}': 3}
+     [ok] King = Freudenthal en todos los pesos dominantes; χ_tμ·∏(1-x^-α) = alternante de Weyl (48 términos ±1)
+t = 3:  tλ = (9, 9, 6), tν = (15, 9, 3), tμ = (9, 9, 9)  (ε);  dims 201894, 7221522, 38962
+     M1 = 1, M2 = 1, M3 = 1, M4 = 1
+     M1 con los 6 órdenes: {'c_{λν}^{μ}': 1, 'c_{λμ}^{ν}': 1, 'c_{νλ}^{μ}': 1, 'c_{νμ}^{λ}': 1, 'c_{μλ}^{ν}': 1, 'c_{μν}^{λ}': 1}
+     [ok] King = Freudenthal en todos los pesos dominantes; χ_tμ·∏(1-x^-α) = alternante de Weyl (48 términos ±1)
+t = 4:  tλ = (12, 12, 8), tν = (20, 12, 4), tμ = (12, 12, 12)  (ε);  dims 1260630, 64174761, 166257
+     M1 = 6, M2 = 6, M3 = 6, M4 = 6
+     M1 con los 6 órdenes: {'c_{λν}^{μ}': 6, 'c_{λμ}^{ν}': 6, 'c_{νλ}^{μ}': 6, 'c_{νμ}^{λ}': 6, 'c_{μλ}^{ν}': 6, 'c_{μν}^{λ}': 6}
+     [ok] King = Freudenthal en todos los pesos dominantes; χ_tμ·∏(1-x^-α) = alternante de Weyl (48 términos ±1)
+
+==============================================================================
+5. c(t) para t = 1..18 (M3) y t = 1..8 (M1)   [t = 2.0 s]
+==============================================================================
+   t =  1: c(t) = 0   (M1 = 0)
+   t =  2: c(t) = 3   (M1 = 3)
+   t =  3: c(t) = 1   (M1 = 1)
+   t =  4: c(t) = 6   (M1 = 6)
+   t =  5: c(t) = 3   (M1 = 3)
+   t =  6: c(t) = 10   (M1 = 10)
+   t =  7: c(t) = 6   (M1 = 6)
+   t =  8: c(t) = 15   (M1 = 15)
+   t =  9: c(t) = 10
+   t = 10: c(t) = 21
+   t = 11: c(t) = 15
+   t = 12: c(t) = 28
+   t = 13: c(t) = 21
+   t = 14: c(t) = 36
+   t = 15: c(t) = 28
+   t = 16: c(t) = 45
+   t = 17: c(t) = 36
+   t = 18: c(t) = 55
+Comparación (solo informativa) con la sucesión declarada en el JSON: coincide en t = 1..18
+
+==============================================================================
+6. Comprobación global: descomposición completa de V_tλ ⊗ V_tν, t = 1..3   [t = 2.8 s]
+==============================================================================
+   t = 1: 60 irreducibles distintos, Σ c_γ dim V_γ = 3243240 = dim V_tλ · dim V_tν;  multiplicidad de V_tμ = 0
+   t = 2: 367 irreducibles distintos, Σ c_γ dim V_γ = 7433025600 = dim V_tλ · dim V_tν;  multiplicidad de V_tμ = 3
+   t = 3: 1097 irreducibles distintos, Σ c_γ dim V_γ = 1457981962668 = dim V_tλ · dim V_tν;  multiplicidad de V_tμ = 1
+
+==============================================================================
+7. Constituyentes de periodo 2 por interpolación exacta (suplementario)   [t = 2.9 s]
+==============================================================================
+   t impar: interpolante de grado <= 6 por t = 1,3,...,13:  f_impar(t) = t**2/8 - 1/8
+   t par  : interpolante de grado <= 6 por t = 2,4,...,14:  f_par(t)   = t**2/8 + 3*t/4 + 1
+   predicciones en t = 15, 16, 17, 18 correctas: True
+   coeficientes f_impar: [1/8, 0, -1/8];  f_par: [1/8, 3/4, 1]
+   ¿un solo polinomio (periodo 1)? interpolante por t = 1..7 predice c(8) = -273 frente a c(8) = 15
+   coincide con lo declarado ((t+2)(t+4)/8 y (t^2-1)/8): True
+   (Esto supone periodo 2 y grado <= dim BZ <= |Φ+| - rango = 6; el argumento decisivo de
+    la sección 9 NO usa ninguno de estos dos supuestos.)
+
+==============================================================================
+8. Otros ejemplos del JSON y ejemplo G_2 del artículo (informativo)   [t = 3.0 s]
+==============================================================================
+   C_3, ν = (2,2,1), μ = (0,0,3): c(1..10) = [0, 3, 1, 6, 3, 10, 6, 15, 10, 21] (M3)
+   C_3, ν = (2,2,2), μ = (0,0,4): c(1..10) = [0, 3, 1, 6, 3, 10, 6, 15, 10, 21] (M3)
+   C_3, ν = (2,2,3), μ = (0,0,5): c(1..10) = [0, 3, 1, 6, 3, 10, 6, 15, 10, 21] (M3)
+   C_3, ν = (2,2,4), μ = (0,0,6): c(1..10) = [0, 3, 1, 6, 3, 10, 6, 15, 10, 21] (M3)
+   C_3, ν = (2,2,5), μ = (0,0,7): c(1..10) = [0, 3, 1, 6, 3, 10, 6, 15, 10, 21] (M3)
+   C_3, ν = (2,2,6), μ = (0,0,8): c(1..10) = [0, 3, 1, 6, 3, 10, 6, 15, 10, 21] (M3)
+   B_4, λ = (1, 0, 1, 0), ν = (1, 1, 1, 0), μ = (1, 1, 2, 0): c(1..3) = [0, 9, 1] (M1), [0, 9, 1] (M3)
+   C_4, λ = (0, 0, 1, 1), ν = (0, 0, 1, 1), μ = (0, 2, 0, 1): c(1..3) = [0, 6, 2] (M1), [0, 6, 2] (M3)
+   G_2 (Bourbaki), λ = ω1, ν = μ = ω2: c(1..13) = [0, 1, 1, 1, 1, 2, 1, 2, 2, 2, 2, 3, 2];  c(1), c(7), c(13) = 0, 1, 2 (compatible con el constituyente (t-1)/6 del artículo: True)
+
+==============================================================================
+9. Argumento decisivo (independiente del periodo)   [t = 5.7 s]
+==============================================================================
+   c(1) = 0, c(2) = 3, c(3) = 1   (enteros exactos; M1 = M2 = M3 = M4 y los 6 órdenes)
+   (a) Semigrupo: si c_{λν}^μ > 0 y c_{λ'ν'}^{μ'} > 0 entonces c_{λ+λ',ν+ν'}^{μ+μ'} > 0
+       (el anillo ⊕ (V_λ⊗V_ν⊗V_μ*)^G ⊂ C[G/U × G/U × G/U] es un dominio). Como todo t >= 2
+       es 2a + 3b con a, b >= 0, c(2) > 0 y c(3) > 0 dan c(t) > 0 para todo t >= 2
+       (comprobado además directamente para 2 <= t <= 18).
+   (b) Sea p >= 1 el periodo mínimo y f el constituyente de la clase t ≡ 1 (mod p).
+       Por Ehrhart (polítopo BZ racional) f(t) = c(t) para todo t >= 1 de esa clase, luego
+       f(1) = c(1) = 0 y f(1+p) = c(1+p) > 0. Así f ≠ 0 y la suma de sus coeficientes es
+       f(1) = 0: si todos fuesen >= 0 serían todos 0, absurdo. Algún coeficiente es < 0.
+   (c) Con periodo 2 (lo declarado): f_impar(t) = t**2/8 - 1/8, coeficiente negativo [-1/8]
+       (f_impar(1) = 0, f_impar(3) = 1: ya bastan c(1) = 0 y c(3) = 1 > 0).
+   Conclusión: el cuasipolinomio t -> c_{tλ,tν}^{tμ} de sp_6 tiene un constituyente con un
+   coeficiente negativo: el objeto viola la conjetura.
+   Tiempo total: 5.7 s
+
+VEREDICTO: CONFIRMADO
