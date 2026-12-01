@@ -1,0 +1,116 @@
+
+------------------------------------------------------------------------------
+[    0.0 s] 1. Lectura del objeto (solo su descripción: cuerpo y vectores)
+------------------------------------------------------------------------------
+cuerpo de representación declarado: 'F_3'
+n = |E| = 27 vectores de F_3^4
+
+------------------------------------------------------------------------------
+[    0.0 s] 2. Matroide: rango, simplicidad y retículo de flats (dos métodos)
+------------------------------------------------------------------------------
+rango(E) = 4
+lazos: 0; pares paralelos: 0
+=> M es SIMPLE (sin lazos ni elementos paralelos), |E| = 27 >= 3
+flats por rango (= función de Hilbert de GMA(M)): h = [1, 27, 117, 39, 1]
+método afín: 117 rectas (x+y+z=0), 39 planos (a.x=c)
+=> retículo de flats confirmado por dos métodos (clausura lineal y AG(3,3) afín)
+
+------------------------------------------------------------------------------
+[    0.3 s] 3. Propiedad de Sylvester (dos métodos)
+------------------------------------------------------------------------------
+método 1: 117 circuitos de 3 elementos; pares cubiertos 351/351
+método 2: tamaños de las rectas (flats de rango 2): [3]
+=> M es de SYLVESTER (en particular conexo: todo par de elementos está en un circuito)
+
+------------------------------------------------------------------------------
+[    0.3 s] 4. GMA(M) cuadrática: conteo exacto de S/J, J = <(I_M)_2> (vale en todo cuerpo)
+------------------------------------------------------------------------------
+dim S_2 = 378, h_2 = 117, dim (I_M)_2 = 261 (= 378 - 117: True)
+  d = 2: 351 monomios libres de cuadrados, dim (S/J)_d = 117, dim GMA_d = 117
+  d = 3: 2925 monomios libres de cuadrados, dim (S/J)_d = 39, dim GMA_d = 39
+  d = 4: 17550 monomios libres de cuadrados, dim (S/J)_d = 1, dim GMA_d = 1
+  d = 5: 80730 monomios libres de cuadrados, dim (S/J)_d = 0, dim GMA_d = 0
+  (d <= 1: J_d = (I_M)_d = 0; d >= 6: (S/J)_d = 0 porque (S/J)_5 = 0 y S/J está
+   generada en grado 1, y GMA_d = 0)  =>  J = I_M: GMA(M) es CUADRÁTICA
+
+------------------------------------------------------------------------------
+[    1.9 s] 5. Pruebas de cordura del motor de Koszul en casos conocidos
+------------------------------------------------------------------------------
+U(2,3), car. 0/p grande: {(0, 0): 1, (1, 2): 5, (2, 3): 5, (3, 5): 1}
+U(2,3), car. 2        : {(0, 0): 1, (1, 2): 5, (2, 3): 5, (2, 4): 1, (3, 4): 1, (3, 5): 1}
+U(3,3) (booleano)      : {(0, 0): 1, (1, 2): 3, (2, 4): 3, (3, 6): 1}
+=> el motor reproduce las resoluciones conocidas (U(2,3) Gorenstein; U(3,3) intersección
+   completa). Nota: en car. 2, U(2,3) tiene beta_{2,4} = 1.
+AG(2,3), componente top en grado 4: denso {1: 0, 2: 0}, por caracteres {1: 0, 2: 0}
+AG(2,3) (informativo), complejo completo: beta_1,3=0 beta_2,3=133, beta_1,4=0 beta_2,4=0, beta_1,5=0 beta_2,5=0, beta_1,6=0 beta_2,6=0
+
+------------------------------------------------------------------------------
+[    2.0 s] 6. Complejo de Koszul de AG(3,3) en grado interno 4: parte invariante por traslaciones
+------------------------------------------------------------------------------
+27 traslaciones x -> x+t verificadas como automorfismos (envían flats a flats; ley de grupo)
+  componente top (cl(A u F) = E), K_0,4: 1 elementos
+  componente top (cl(A u F) = E), K_1,4: 702 elementos, 26 órbitas libres
+  componente top (cl(A u F) = E), K_2,4: 25272 elementos, 936 órbitas libres
+  componente top (cl(A u F) = E), K_3,4: 50544 elementos, 1872 órbitas libres
+  componente top (cl(A u F) = E), K_4,4: 12636 elementos, 468 órbitas libres
+matrices enteras de la parte invariante: d1 (1, 26), d2 (26, 936), d3 (936, 1872); d o d = 0 exacto
+rango_Q(d1) = 1, rango_Q(d2) = 25, rango_Q(d3) = 898 (exactos; núcleo izquierdo de d3 de dimensión 38 reconstruido y verificado en enteros, 0.7 s)
+=> parte invariante: beta_2 = 13, beta_1 = 0 (sobre Q, exacto)
+emparejamiento (núcleo izq. de d3) x (núcleo de d2): 38 x 911, rango >= 13 (rango mod p, cota inferior del rango sobre Q)
+
+------------------------------------------------------------------------------
+[    3.5 s] 7. CERTIFICADO PROPIO verificado sobre el complejo de Koszul COMPLETO (enteros exactos)
+------------------------------------------------------------------------------
+submatriz 13x13 del emparejamiento: det exacto = -729
+base completa de K_3,4 = Lambda^3 V (x) R_1: 78975 = C(27,3)*27 elementos
+d o d = 0 comprobado exactamente sobre todo K_4,4 y K_3,4 del complejo completo
+13 cociclos w_a y 13 ciclos z_b enteros: d2 z_b = 0 y w_a(d3 u) = 0
+para los 78975 elementos u de K_3,4, comprobado EXACTAMENTE en enteros.
+matriz de emparejamiento w_a(z_b) sobre el complejo completo: det = -2954312706550833698643 (= 27^13 * det anterior: True)
+par más simple: |sop(w)| = 3888, |sop(z)| = 108, w(z) = -27 = {3: 3} (signo -)
+=> z es un ciclo que NO es borde (si z = d3 v, w(z) = w(d3 v) = 0): Tor_2^S(GMA, k)_4 != 0.
+=> beta_{2,4}(S/I_M) >= 13 sobre Q; |det| = {3: 45}. Como w_a, z_b son enteros y
+   las condiciones de ciclo/cociclo valen en Z, también beta_{2,4}(F_p) >= 13 para todo primo p no en [3].
+   GMA(M) NO es linealmente presentada.
+
+------------------------------------------------------------------------------
+[    6.0 s] 8. Cota superior: beta_{2,4} y beta_{1,4} módulo p en TODAS las piezas (p = 1000000009)
+------------------------------------------------------------------------------
+componente top (27 caracteres): beta_1,4 = 0, beta_2,4 = 13; carácter trivial {1: 0, 2: 13}; caracteres no triviales con homología: 0  (9.3 s)
+beta_2,4 mod p por componentes: {'top': 13, 'planos': 0, 'rectas': 0} -> total 13
+beta_1,4 mod p por componentes: {'top': 0, 'planos': 0, 'rectas': 0} -> total 0
+=> beta_{2,4}(S/I_M) = 13 EXACTAMENTE sobre Q (>= 13 por certificados; <= 13 porque rango_Q >= rango_p)
+
+------------------------------------------------------------------------------
+[   16.2 s] 9. Cuadraticidad, segundo método: beta_{1,j}(F_p) = 0 para j = 3, 4, 5
+------------------------------------------------------------------------------
+beta_1,j sobre F_p: {3: 0, 4: 0, 5: 0}  (beta_1,j(Q) <= beta_1,j(F_p))
+=> I_M no tiene generadores mínimos de grado 3, 4, 5 (sobre Q y F_p): coincide con el punto 4
+
+------------------------------------------------------------------------------
+[   16.4 s] 10. (Informativo) Características pequeñas
+------------------------------------------------------------------------------
+car. 2: z = e_ab (x) y_L, w = suma de los e_xy (x) y_L de una recta: certificado mod 2 VÁLIDO  -> beta_2,4(F_2) >= 1
+        (también U(2,3) da beta_2,4 = 1 en car. 2: allí la conjetura ya falla)
+car. 3, carácter trivial de C26 (972 órbitas): beta_2,4 = 0
+car. 3, carácter signo de C26 (972 órbitas): beta_2,4 = 5
+car. 3: certificado mod 3 sobre el complejo completo: VÁLIDO (w(z) = 2 mod 3) -> beta_2,4(F_3) >= 1
+
+------------------------------------------------------------------------------
+[   18.1 s] 11. (Informativo, NO decisivo) Certificado (w, z) que trae el archivo
+------------------------------------------------------------------------------
+w del archivo es cociclo: True; z del archivo es ciclo: True; w(z) recalculado = -3888
+
+------------------------------------------------------------------------------
+[   18.3 s] RESUMEN
+------------------------------------------------------------------------------
+Hipótesis: M = matroide vectorial de los 27 vectores (1,x) de F_3^4 = AG(3,3);
+  simple, |E| = 27 >= 3, rango 4; GMA(M) cuadrática (conteo exacto, todo cuerpo).
+Sylvester: sí (las 117 rectas tienen 3 puntos).
+Conclusión de la conjetura: exigiría beta_2,j = 0 para j != 3; pero beta_2,4 >= 13 sobre Q
+  y sobre F_p para todo p no en [3] (certificados enteros propios verificados en el
+  complejo completo); beta_2,4 = 13 exactamente sobre Q (cota superior mod 1000000009).
+  Car. 3 (informativo): certificado mod 3 VÁLIDO.
+Ningún número del archivo (salvo los vectores) se ha usado para decidir.
+Tiempo total: 18.3 s
+VEREDICTO: CONFIRMADO

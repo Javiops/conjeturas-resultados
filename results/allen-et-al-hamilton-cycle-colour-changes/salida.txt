@@ -1,0 +1,231 @@
+
+==============================================================================
+1. Carga del objeto (solo su descripcion)
+==============================================================================
+  fichero: contraejemplo.json
+  Se IGNORAN los campos de resultados del fichero (min_vertices_de_cambio, comprobacion, verificacion_computacional, ...): todo se recalcula.
+  [OK] k = 3 es un natural
+  [OK] k = 3 (numero de colores = cota de vertices de cambio)
+  Conclusion de la conjetura para (k, n): existe un ciclo hamiltoniano de K_n con <= k vertices de cambio. Para refutarla basta una k-coloracion de K_n en la que TODO ciclo hamiltoniano tenga >= k+1.
+
+==============================================================================
+2. ejemplo_n5: lista explicita de aristas
+==============================================================================
+  [OK] aristas bien formadas (problemas: [])
+  [OK] 10 aristas distintas = C(5,2)
+  [OK] n=5: n = 5 >= 3 (C_n esta definido)
+  [OK] n=5: las C(5,2) = 10 aristas de K_5 tienen color (grafo completo simple, sin lazos ni repetidas)
+  [OK] n=5: color bien definido en aristas no orientadas
+  [OK] n=5: colores usados [0, 1, 2] contenidos en {0..2} (k = 3 colores; renombrar c -> c+1 da [k])
+  [OK] n=5: 'parte_de_cada_vertice' tiene longitud n = 5
+  [OK] n=5: cada vertice esta en una de las partes 0..3
+  [OK] n=5: las 4 partes son no vacias (tamanos [2, 1, 1, 1])
+  [OK] n=5: tamanos equilibrados (difieren en <= 1)
+  [OK] la lista explicita coincide con la regla descrita aplicada a las partes
+  [OK] networkx: color 0 = cliques P0uP1, P2uP3; color 1 = K(P0,P2), K(P1,P3); color 2 = K(P0,P3), K(P1,P2)
+  [OK] n=5: la fuerza bruta recorrio 12 ciclos = (n-1)!/2 = 12
+  [OK] n=5: los 12 ciclos enumerados son distintos como conjuntos de aristas
+  [INFO] (A) 0.0 s
+  [OK] n=5: el ciclo optimo de CP-SAT tiene 4 vertices de cambio (recontado)
+  [INFO] (D) 0.0 s
+  (A) fuerza bruta, definicion literal       minimo = 4
+  (B) DP sobre subconjuntos                  minimo = 4
+  (C) DP sobre recuentos por parte           minimo = 4
+  (D) CP-SAT, optimo probado                 minimo = 4
+  [OK] n=5: los 4 metodos coinciden
+  [INFO] ciclo optimo (A): [0, 1, 2, 3, 4] -> vertices de cambio [0, 2, 3, 4]
+  [INFO] ciclo optimo (D): [0, 4, 1, 3, 2] -> vertices de cambio [0, 1, 3, 2]
+  [OK] n=5: minimo de vertices de cambio = 4 > k = 3 => NINGUN ciclo hamiltoniano tiene <= 3
+  [INFO] el JSON afirmaba minimo 4; recalculado: 4
+
+==============================================================================
+3. ejemplo_n8: coloracion construida con la regla a partir de las partes
+==============================================================================
+  [OK] n=8: 'parte_de_cada_vertice' tiene longitud n = 8
+  [OK] n=8: cada vertice esta en una de las partes 0..3
+  [OK] n=8: las 4 partes son no vacias (tamanos [2, 2, 2, 2])
+  [OK] n=8: tamanos equilibrados (difieren en <= 1)
+  [OK] n=8: n = 8 >= 3 (C_n esta definido)
+  [OK] n=8: las C(8,2) = 28 aristas de K_8 tienen color (grafo completo simple, sin lazos ni repetidas)
+  [OK] n=8: color bien definido en aristas no orientadas
+  [OK] n=8: colores usados [0, 1, 2] contenidos en {0..2} (k = 3 colores; renombrar c -> c+1 da [k])
+  [OK] networkx: estructura de las clases de color como en la descripcion
+  [OK] n=8: la fuerza bruta recorrio 2520 ciclos = (n-1)!/2 = 2520
+  [OK] n=8: los 2520 ciclos enumerados son distintos como conjuntos de aristas
+  [INFO] (A) 0.0 s
+  [OK] n=8: el ciclo optimo de CP-SAT tiene 4 vertices de cambio (recontado)
+  [INFO] (D) 0.0 s
+  (A) fuerza bruta, definicion literal       minimo = 4
+  (B) DP sobre subconjuntos                  minimo = 4
+  (C) DP sobre recuentos por parte           minimo = 4
+  (D) CP-SAT, optimo probado                 minimo = 4
+  [OK] n=8: los 4 metodos coinciden
+  [INFO] ciclo optimo (A): [0, 1, 2, 3, 4, 5, 6, 7] -> vertices de cambio [0, 3, 4, 7]
+  [INFO] ciclo optimo (D): [0, 7, 1, 6, 3, 4, 2, 5] -> vertices de cambio [0, 6, 3, 5]
+  [OK] n=8: minimo de vertices de cambio = 4 > k = 3 => NINGUN ciclo hamiltoniano tiene <= 3
+  [INFO] el JSON afirmaba minimo 4; recalculado: 4
+
+==============================================================================
+4. Pruebas de cordura de los algoritmos (A), (B), (C), (D)
+==============================================================================
+  [OK] coloraciones monocromaticas: minimo 0
+  [OK] 180 coloraciones aleatorias (n=4..8, k=2..4): (A) == (B); en 36 de ellas tambien (D) == (A)
+  [OK] 39 coloraciones aleatorias por partes (colores arbitrarios, tambien dentro de las partes): (C) == (B)
+  [OK] misma regla, tamanos en {1,2,3}^4: minimo = 3 en los 10 casos con alguna |P| > |Q|+|R| y = 4 en los 71 restantes
+  [OK] tamanos (3, 1, 1, 1): (B) = 3 = (C) = 3
+  [OK] tamanos (1, 3, 1, 1): (B) = 3 = (C) = 3
+  [OK] tamanos (3, 1, 1, 2): (B) = 4 = (C) = 4
+  [OK] tamanos (2, 1, 1, 1): (B) = 4 = (C) = 4
+  [OK] tamanos (2, 2, 1, 1): (B) = 4 = (C) = 4
+  [OK] tamanos (3, 3, 1, 1): (B) = 3 = (C) = 3
+  [OK] tamanos (1, 1, 3, 1): (B) = 3 = (C) = 3
+
+==============================================================================
+5. Familia k = 3, n = 4..48 (tamanos equilibrados)
+==============================================================================
+  (C) en todas las distribuciones equilibradas hasta n = 28 y en la canonica hasta n = 48; (B) hasta n = 12 (todas) / 14 (canonica); (A) hasta n = 9 (todas) / 10 (canonica); (D) canonica hasta n = 15.
+    n          tamanos  (A)  (B)  (C)  (D)  cota 4  estr.
+    4     (1, 1, 1, 1)    4    4    4    4       4     ok
+    5     (2, 1, 1, 1)    4    4    4    4       4     ok
+    5     (1, 2, 1, 1)    4    4    4    -       4     ok
+    5     (1, 1, 2, 1)    4    4    4    -       4     ok
+    5     (1, 1, 1, 2)    4    4    4    -       4     ok
+    6     (2, 2, 1, 1)    4    4    4    4       4     ok
+    6     (2, 1, 2, 1)    4    4    4    -       4     ok
+    6     (2, 1, 1, 2)    4    4    4    -       4     ok
+    6     (1, 2, 2, 1)    4    4    4    -       4     ok
+    6     (1, 2, 1, 2)    4    4    4    -       4     ok
+    6     (1, 1, 2, 2)    4    4    4    -       4     ok
+    7     (2, 2, 2, 1)    4    4    4    4       4     ok
+    7     (2, 2, 1, 2)    4    4    4    -       4     ok
+    7     (2, 1, 2, 2)    4    4    4    -       4     ok
+    7     (1, 2, 2, 2)    4    4    4    -       4     ok
+    8     (2, 2, 2, 2)    4    4    4    4       4     ok
+    9     (3, 2, 2, 2)    4    4    4    4       4     ok
+    9     (2, 3, 2, 2)    4    4    4    -       4     ok
+    9     (2, 2, 3, 2)    4    4    4    -       4     ok
+    9     (2, 2, 2, 3)    4    4    4    -       4     ok
+   10     (3, 3, 2, 2)    4    4    4    4       4     ok
+   10     (3, 2, 3, 2)    -    4    4    -       4     ok
+   10     (3, 2, 2, 3)    -    4    4    -       4     ok
+   10     (2, 3, 3, 2)    -    4    4    -       4     ok
+   10     (2, 3, 2, 3)    -    4    4    -       4     ok
+   10     (2, 2, 3, 3)    -    4    4    -       4     ok
+   11     (3, 3, 3, 2)    -    4    4    4       4     ok
+   11     (3, 3, 2, 3)    -    4    4    -       4     ok
+   11     (3, 2, 3, 3)    -    4    4    -       4     ok
+   11     (2, 3, 3, 3)    -    4    4    -       4     ok
+   12     (3, 3, 3, 3)    -    4    4    4       4     ok
+   13     (4, 3, 3, 3)    -    4    4    4       4     ok
+   13     (3, 4, 3, 3)    -    -    4    -       4     ok
+   13     (3, 3, 4, 3)    -    -    4    -       4     ok
+   13     (3, 3, 3, 4)    -    -    4    -       4     ok
+   14     (4, 4, 3, 3)    -    4    4    4       4     ok
+   14     (4, 3, 4, 3)    -    -    4    -       4     ok
+   14     (4, 3, 3, 4)    -    -    4    -       4     ok
+   14     (3, 4, 4, 3)    -    -    4    -       4     ok
+   14     (3, 4, 3, 4)    -    -    4    -       4     ok
+   14     (3, 3, 4, 4)    -    -    4    -       4     ok
+   15     (4, 4, 4, 3)    -    -    4    4       4     ok
+   15     (4, 4, 3, 4)    -    -    4    -       4     ok
+   15     (4, 3, 4, 4)    -    -    4    -       4     ok
+   15     (3, 4, 4, 4)    -    -    4    -       4     ok
+   16     (4, 4, 4, 4)    -    -    4    -       4     ok
+   17     (5, 4, 4, 4)    -    -    4    -       4     ok
+   17     (4, 5, 4, 4)    -    -    4    -       4     ok
+   17     (4, 4, 5, 4)    -    -    4    -       4     ok
+   17     (4, 4, 4, 5)    -    -    4    -       4     ok
+   18     (5, 5, 4, 4)    -    -    4    -       4     ok
+   18     (5, 4, 5, 4)    -    -    4    -       4     ok
+   18     (5, 4, 4, 5)    -    -    4    -       4     ok
+   18     (4, 5, 5, 4)    -    -    4    -       4     ok
+   18     (4, 5, 4, 5)    -    -    4    -       4     ok
+   18     (4, 4, 5, 5)    -    -    4    -       4     ok
+   19     (5, 5, 5, 4)    -    -    4    -       4     ok
+   19     (5, 5, 4, 5)    -    -    4    -       4     ok
+   19     (5, 4, 5, 5)    -    -    4    -       4     ok
+   19     (4, 5, 5, 5)    -    -    4    -       4     ok
+   20     (5, 5, 5, 5)    -    -    4    -       4     ok
+   21     (6, 5, 5, 5)    -    -    4    -       4      -
+   21     (5, 6, 5, 5)    -    -    4    -       4      -
+   21     (5, 5, 6, 5)    -    -    4    -       4      -
+   21     (5, 5, 5, 6)    -    -    4    -       4      -
+   22     (6, 6, 5, 5)    -    -    4    -       4      -
+   22     (6, 5, 6, 5)    -    -    4    -       4      -
+   22     (6, 5, 5, 6)    -    -    4    -       4      -
+   22     (5, 6, 6, 5)    -    -    4    -       4      -
+   22     (5, 6, 5, 6)    -    -    4    -       4      -
+   22     (5, 5, 6, 6)    -    -    4    -       4      -
+   23     (6, 6, 6, 5)    -    -    4    -       4      -
+   23     (6, 6, 5, 6)    -    -    4    -       4      -
+   23     (6, 5, 6, 6)    -    -    4    -       4      -
+   23     (5, 6, 6, 6)    -    -    4    -       4      -
+   24     (6, 6, 6, 6)    -    -    4    -       4      -
+   25     (7, 6, 6, 6)    -    -    4    -       4      -
+   25     (6, 7, 6, 6)    -    -    4    -       4      -
+   25     (6, 6, 7, 6)    -    -    4    -       4      -
+   25     (6, 6, 6, 7)    -    -    4    -       4      -
+   26     (7, 7, 6, 6)    -    -    4    -       4      -
+   26     (7, 6, 7, 6)    -    -    4    -       4      -
+   26     (7, 6, 6, 7)    -    -    4    -       4      -
+   26     (6, 7, 7, 6)    -    -    4    -       4      -
+   26     (6, 7, 6, 7)    -    -    4    -       4      -
+   26     (6, 6, 7, 7)    -    -    4    -       4      -
+   27     (7, 7, 7, 6)    -    -    4    -       4      -
+   27     (7, 7, 6, 7)    -    -    4    -       4      -
+   27     (7, 6, 7, 7)    -    -    4    -       4      -
+   27     (6, 7, 7, 7)    -    -    4    -       4      -
+   28     (7, 7, 7, 7)    -    -    4    -       4      -
+   29     (8, 7, 7, 7)    -    -    4    -       4      -
+   30     (8, 8, 7, 7)    -    -    4    -       4      -
+   31     (8, 8, 8, 7)    -    -    4    -       4      -
+   32     (8, 8, 8, 8)    -    -    4    -       4      -
+   33     (9, 8, 8, 8)    -    -    4    -       4      -
+   34     (9, 9, 8, 8)    -    -    4    -       4      -
+   35     (9, 9, 9, 8)    -    -    4    -       4      -
+   36     (9, 9, 9, 9)    -    -    4    -       4      -
+   37    (10, 9, 9, 9)    -    -    4    -       4      -
+   38   (10, 10, 9, 9)    -    -    4    -       4      -
+   39  (10, 10, 10, 9)    -    -    4    -       4      -
+   40 (10, 10, 10, 10)    -    -    4    -       4      -
+   41 (11, 10, 10, 10)    -    -    4    -       4      -
+   42 (11, 11, 10, 10)    -    -    4    -       4      -
+   43 (11, 11, 11, 10)    -    -    4    -       4      -
+   44 (11, 11, 11, 11)    -    -    4    -       4      -
+   45 (12, 11, 11, 11)    -    -    4    -       4      -
+   46 (12, 12, 11, 11)    -    -    4    -       4      -
+   47 (12, 12, 12, 11)    -    -    4    -       4      -
+   48 (12, 12, 12, 12)    -    -    4    -       4      -
+  [OK] para las 111 instancias (n, distribucion) comprobadas, todo ciclo hamiltoniano tiene >= 4 vertices de cambio
+
+==============================================================================
+6. Ingredientes finitos de la prueba para todo n >= 4
+==============================================================================
+  [OK] color 0: pares de partes distintas [(0, 1), (2, 3)] = emparejamiento perfecto de K_4 sobre las partes
+  [OK] color 1: pares de partes distintas [(0, 2), (1, 3)] = emparejamiento perfecto de K_4 sobre las partes
+  [OK] color 2: pares de partes distintas [(0, 3), (1, 2)] = emparejamiento perfecto de K_4 sobre las partes
+  [OK] dentro de cada parte el color es 0 (los colores 1 y 2 son bipartitos entre sus dos partes)
+  [OK] s = 0: ninguna componente monocromatica toca las 4 partes
+  [OK] s = 2: dos componentes de colores distintos tocan <= 3 partes
+  [OK] s = 3: [[0, 1], [0, 2], [0, 3]] cubre las 4 partes y es una estrella
+  [OK] s = 3: estrella de centro P0: hojas P2 (color 1), P3 (color 2), P1 (color 0); uniones en P0
+  [OK] s = 3: [[0, 1], [1, 2], [1, 3]] cubre las 4 partes y es una estrella
+  [OK] s = 3: estrella de centro P1: hojas P3 (color 1), P2 (color 2), P0 (color 0); uniones en P1
+  [OK] s = 3: [[0, 2], [1, 2], [2, 3]] cubre las 4 partes y es una estrella
+  [OK] s = 3: estrella de centro P2: hojas P0 (color 1), P1 (color 2), P3 (color 0); uniones en P2
+  [OK] s = 3: [[0, 3], [1, 3], [2, 3]] cubre las 4 partes y es una estrella
+  [OK] s = 3: estrella de centro P3: hojas P1 (color 1), P0 (color 2), P2 (color 0); uniones en P3
+  [OK] s = 3: de las 8 elecciones de componentes, 4 no cubren las 4 partes (triangulos) y 4 son estrellas
+  [INFO] En una estrella de centro P, las 3 uniones estan en P; el segmento de color 1 es un camino en K(P,Q) con extremos en P que cubre Q: usa |Q|+1 vertices de P; el de color 2 usa |R|+1; comparten un extremo. Luego |P| >= |Q|+|R|+1.
+  [OK] tamanos equilibrados, 4 <= n <= 100000, todas las distribuciones: |P| <= |Q| + |R| para cada estrella
+  [INFO] En general: n = 4m + r, m >= 1, 0 <= r <= 3; cada parte tiene m o m+1 vertices y m+1 <= 2m, luego |P| <= m+1 <= 2m <= |Q|+|R|.
+  [INFO] s = 1 es imposible en un ciclo (si solo cambia en un vertice, todas las aristas tienen el mismo color).
+
+==============================================================================
+7. Resumen
+==============================================================================
+  Tiempo total: 96.0 s
+  Comprobaciones fallidas: 0
+  Las 3-coloraciones de K_5 (lista explicita) y K_8 son coloraciones validas de K_n con k = 3 colores en las que TODO ciclo hamiltoniano tiene 4 > 3 vertices de cambio, luego R_3^3(C_5) > 5 y R_3^3(C_8) > 8.
+  Lo mismo para la familia con 4 <= n <= 48 (comprobado) y, por la prueba (ingredientes finitos comprobados), para todo n >= 4.
+VEREDICTO: CONFIRMADO

@@ -6,3 +6,11 @@ import Conjeturas.Arxiv26104203801.Enunciado
 import Conjeturas.Arxiv26104203801.EnunciadoB
 import Conjeturas.Arxiv26104203801.Equivalencia
 import Conjeturas.Arxiv26104203801.Resultado
+import Conjeturas.Arxiv26090382701.Enunciado
+import Conjeturas.Arxiv26090382701.EnunciadoB
+import Conjeturas.Arxiv26090382701.Equivalencia
+import Conjeturas.Arxiv26090382701.Resultado
+import Conjeturas.Arxiv26070324303.Enunciado
+import Conjeturas.Arxiv26070324303.EnunciadoB
+import Conjeturas.Arxiv26070324303.Equivalencia
+import Conjeturas.Arxiv26070324303.Resultado

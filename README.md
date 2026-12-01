@@ -17,6 +17,8 @@ peer review. Corrections and reports of earlier resolutions are welcome as issue
 | :--- | :--- | :---: |
 | **1.** [Khoroshkin–Makedonskyi’s common-basis conjecture for Garsia–Haiman modules](results/khoroshkin-makedonskyi-common-basis/) | Disproved (N = 6) | ✅ |
 | **2.** [De Loera–McAllister’s Ehrhart-positivity conjecture for stretched Clebsch–Gordan coefficients](results/de-loera-mcallister-ehrhart-positivity/) | Disproved (type C₃) | ✅ |
+| **3.** [Fouli et al.’s Sylvester linear-presentation conjecture for graded Möbius algebras](results/fouli-et-al-sylvester-linear-presentation/) | Disproved (STS(15), AG(3,3)) | ✅ |
+| **4.** [Allen–Böttcher–Clemens–Hamann–Skokan–Taraz’s Hamilton-cycle colour-change conjecture](results/allen-et-al-hamilton-cycle-colour-changes/) | Statement as written is false (elementary, k = 3, all n ≥ 4) | ✅ |
 
 | | Meaning |
 | :---: | :--- |

@@ -1,0 +1,20 @@
+{
+  "descripcion": "Contraejemplos a R_k^k(C_n)=n con k=3 para TODO n>=4 (no solo n=4). Coloracion de K_n con colores {0,1,2}: se reparten los vertices en 4 partes P0,P1,P2,P3 (etiquetas 00,01,10,11 de Z2^2), todas no vacias y de tamanos lo mas equilibrados posible (difieren en <=1). Arista dentro de una parte: color 0. Arista entre partes de etiquetas x!=y: color (x XOR y) - 1, es decir P0P1 y P2P3 -> color 0, P0P2 y P1P3 -> color 1, P0P3 y P1P2 -> color 2. Todo ciclo hamiltoniano tiene al menos 4 vertices de cambio de color (minimo = 4 > k = 3). Lectura: 'aristas' es una lista [u,v,color] de las C(n,2) aristas de K_n.",
+  "k": 3,
+  "ejemplo_n5": {
+    "n": 5,
+    "parte_de_cada_vertice": [0, 0, 1, 2, 3],
+    "aristas": [[0,1,0],[0,2,0],[0,3,1],[0,4,2],[1,2,0],[1,3,1],[1,4,2],[2,3,2],[2,4,1],[3,4,0]],
+    "min_vertices_de_cambio": 4,
+    "comprobacion": "enumeracion de los 12 ciclos hamiltonianos de K_5 (verify.py) y DP exacta sobre subconjuntos (dp.py): minimo 4 > 3"
+  },
+  "ejemplo_n8": {
+    "n": 8,
+    "parte_de_cada_vertice": [0, 0, 1, 1, 2, 2, 3, 3],
+    "min_vertices_de_cambio": 4,
+    "comprobacion": "enumeracion de los 2520 ciclos hamiltonianos (verify.py)"
+  },
+  "verificacion_computacional": "verify.py (fuerza bruta sobre todos los ciclos hamiltonianos) para n=4..10 -> minimo 4 en todos; dp.py/test_oddk.py (DP exacta en enteros) para n=4..16 -> minimo 4. Datos completos en verif_brute_k3.json.",
+  "prueba_para_todo_n": "Sean a,b,c,d>=1 los tamanos de P0..P3 con |P|<=|Q|+|R| para cada parte P, donde Q,R son las dos partes no emparejadas con P en color 0 (vale con tamanos equilibrados y n>=4: cada parte <= ceil(n/4) <= 2*floor(n/4) <= suma de otras dos). Cada clase de color es union disjunta de dos 'componentes', cada una sobre un par de partes: color 0: cliques en P0uP1 y P2uP3; color 1: K(P0,P2), K(P1,P3); color 2: K(P0,P3), K(P1,P2). Un ciclo hamiltoniano con s vertices de cambio (s>=2, s!=1) se parte en s segmentos monocromaticos maximales, cada uno contenido en una componente; s=0 imposible (una componente omite dos partes no vacias). s=2: dos componentes de colores distintos cubren solo 3 partes. s=3: los tres colores son distintos y las tres componentes son aristas de K_4 (sobre las partes) de los tres emparejamientos perfectos distintos, luego dos a dos se cortan: forman un triangulo (cubre 3 partes, imposible) o una estrella centrada en una parte P. En la estrella los tres vertices de union estan en P, y la hoja Q (color 1) solo la cubre el segmento de color 1, que es un camino en K(P,Q) con ambos extremos en P que cubre Q: usa |Q|+1 vertices de P; analogamente el de color 2 usa |R|+1 vertices de P; comparten exactamente un extremo, asi que |P| >= |Q|+|R|+1, contradiccion. Por tanto todo ciclo hamiltoniano tiene >=4 vertices de cambio.",
+  "otros_k_impares": "Generalizacion (sin prueba escrita, solo verificada por DP exacta): explosion de la 1-factorizacion ciclica de K_{k+1} en k+1 partes equilibradas con color 0 dentro de las partes; minimo = k+1 para k=5, n=6..13 y k=7, n=8..14."
+}
