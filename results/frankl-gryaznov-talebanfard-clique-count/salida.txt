@@ -1,0 +1,95 @@
+Verificación independiente del supuesto contraejemplo a la conjetura FGT22 (citada en arXiv 2606.02210)
+Conjetura: H r-gráfica sobre [n] sin cliques de tamaño ell+1  =>  k(H) <= V((r-1)n/ell, r-1)^(ell/(r-1))
+
+[0] Autocomprobación del verificador con la construcción extremal (respuesta conocida)
+--------------------------------------------------------------------------------------
+  En el caso divisible la conjetura afirma igualdad: k = V(s, r-1)^m, con m partes de s vértices.
+  (r,ell,n) = (2,3,6): 3 parte(s) de 2; k = 27 (A) = 27 (B) = 27 (C), V(s,r-1)^m = 27; clique máximo 3; k = cota no viola y k+1 sí: OK
+  (r,ell,n) = (3,4,6): 2 parte(s) de 3; k = 49 (A) = 49 (B) = 49 (C), V(s,r-1)^m = 49; clique máximo 4; k = cota no viola y k+1 sí: OK
+  (r,ell,n) = (4,3,7): 1 parte(s) de 7; k = 64 (A) = - (B) = 64 (C), V(s,r-1)^m = 64; clique máximo 3; k = cota no viola y k+1 sí: OK
+  (r,ell,n) = (4,6,8): 2 parte(s) de 4; k = 225 (A) = 225 (B) = 225 (C), V(s,r-1)^m = 225; clique máximo 6; k = cota no viola y k+1 sí: OK
+  (r,ell,n) = (4,6,10): 2 parte(s) de 5; k = 676 (A) = 676 (B) = 676 (C), V(s,r-1)^m = 676; clique máximo 6; k = cota no viola y k+1 sí: OK
+  OK  los tres conteos dan exactamente V^m; esa igualdad sólo se da contando el vacío.
+
+[1] Carga del objeto
+--------------------
+  fichero: contraejemplo.json
+  se usan sólo los campos n, r, ell, aristas; los valores numéricos guardados se ignoran
+
+[2] Hipótesis: H es una r-gráfica sobre [n], con r >= 2, ell >= 1, n >= 1
+-------------------------------------------------------------------------
+  OK  n = 7, r = 4, ell = 4: enteros con r >= 2, ell >= 1, n >= 1
+  OK  28 aristas: r-subconjuntos distintos de {0,...,6} (de los C(7,4) = 35 posibles)
+      (las etiquetas 0..6 son una biyección con [n] = {1,...,7}; el conteo no depende de ellas)
+  --  vértices en alguna arista: 7 de 7 (V(H) = [n] en cualquier caso; un vértice aislado también contaría)
+
+[3] Número total de cliques k(H) (cuentan el vacío y todo S con |S| < r)
+------------------------------------------------------------------------
+  A) definición literal sobre los 2^7 = 128 subconjuntos de [n]: k = 92
+     por tamaño: |S|=0: 1, |S|=1: 7, |S|=2: 21, |S|=3: 35, |S|=4: 28
+  B) inclusión-exclusión sobre las 7 no-aristas: k = 92
+  C) construcción por niveles a partir de las aristas: k = 92
+  OK  k(H) = 92; los métodos coinciden, también tamaño a tamaño (C(n,s) si s < r, |E| si s = r)
+
+[4] Hipótesis: H no tiene ningún clique de tamaño ell+1 = 5
+-----------------------------------------------------------
+  fuerza bruta: clique máximo de tamaño 4; cliques de tamaño 5: 0
+  SAT (pysat, Glucose4): ¿S con |S| >= 5 sin no-aristas dentro? UNSAT
+  control positivo del mismo codificado con |S| >= 4: SAT, testigo [0, 1, 2, 3]
+  CP-SAT (OR-Tools): clique máximo de tamaño 4 (óptimo certificado), testigo [0, 4, 5, 6]
+  OK  no hay cliques de tamaño 5 (ni mayores): la hipótesis se cumple
+
+[5] La cota V((r-1)n/ell, r-1)^(ell/(r-1))
+------------------------------------------
+  x = (r-1)n/ell = 21/4 = 21/4
+  V(x, 3) = 1 + 21/4 + 357/32 + 1547/128 = 3775/128   (Fraction)
+  SymPy: sum ff(x,j)/j! = 3775/128;  sum binomial(x,j) = 3775/128
+  OK  V = 3775/128 > 0; exponente ell/(r-1) = 4/3
+
+[6] Comparación decisiva: ¿k(H) <= V^(ell/(r-1))?  (aritmética exacta)
+----------------------------------------------------------------------
+  cota = (3775/128)^(4/3) ≈ 91.1190776770100606371457550208  (decimal sólo orientativo)
+  Como k >= 0, V > 0 y t -> t^3 es estrictamente creciente en [0, oo):
+      k <= V^(4/3)  <=>  k^3 * 128^4 <= 3775^4
+  (1) enteros exactos: 92^3 * 128^4 = 209027468361728  >  3775^4 = 203080312890625
+  (2) suelo exacto de la cota por bisección entera: floor = 91;  k = 92 > 91
+  (3) intervalos mpmath (60 dígitos, redondeo dirigido): cota ∈ [91.119077677010060637145755020804233270490626364622376518488726038, 91.119077677010060637145755020804233270490626364622376518488795736]
+      -> todo el intervalo < k
+  (4) SymPy: 92 > (3775/128)**(4/3)  ->  True
+  OK  k(H) = 92 > V(21/4, 3)^(4/3): la conclusión de la conjetura FALLA para este H
+
+[7] Contraste con la descripción verbal del objeto (informativo)
+----------------------------------------------------------------
+  'rectas' es un plano de Fano (7 rectas de 3 puntos, cada par de puntos en exactamente una): sí
+  no-aristas = complementos de las rectas: sí (7 no-aristas)
+  no-aristas dentro de cada 5-conjunto: 21 conjuntos contienen 1
+  (el complemento de un 5-conjunto es un par; la recta por ese par tiene su tercer punto
+   dentro del 5-conjunto, que contiene así el complemento de esa recta: una no-arista)
+
+[8] Alcance y sensibilidad a convenciones (informativo; no cambia el veredicto)
+-------------------------------------------------------------------------------
+  - La unicidad del extremal sólo se afirma si (r-1) | ell y ell | (r-1)n: aquí no ((r-1) = 3, ell = 4). El objeto ataca la desigualdad,
+    que el enunciado plantea para todo n, r, ell, sin divisibilidad ni 'n suficientemente grande'.
+  - Sin contar el vacío sería k = 91 y NO habría violación (floor de la cota = 91): el contraejemplo depende de contar el vacío,
+    como fija el enunciado y como exige la igualdad k = V^m de la construcción extremal (sección [0]).
+  - Conjuntos de tamaño < r no contenidos en ninguna arista: 0; contar sólo los de la sombra daría el mismo k.
+  - Con binom(x,j) := x^j/j! (no es la definición del enunciado) la cota valdría ~156.034 y NO habría violación;
+    el factorial descendente es lo que hace que V(s, r-1)^m cuente la construcción extremal con s entero.
+  - Con ell = r, k = sum_(j<r) C(n,j) + |E|. Mínimo de no-aristas para que todo (r+1)-conjunto contenga una (CP-SAT): 7;
+    máximo de k para (r,ell,n) = (4,4,7): 92; el objeto da k = 92.
+
+[9] Valores numéricos guardados en el JSON (no usados para decidir; sólo se comparan)
+-------------------------------------------------------------------------------------
+  k: guardado 92, recalculado 92 -> coincide
+  clique_max: guardado 4, recalculado 4 -> coincide
+  V: guardado '3775/128', recalculado 3775/128 -> coincide
+  k^3: guardado 778688, recalculado 778688 -> coincide
+  V^4: guardado '203080312890625/268435456', recalculado 203080312890625/268435456 -> coincide
+
+Resumen
+-------
+  H es una 4-gráfica sobre [7] con 28 aristas y clique máximo 4 <= ell = 4 (no tiene cliques de tamaño 5).
+  k(H) = 92 > V(21/4, 3)^(4/3) = (3775/128)^(4/3) ≈ 91.1190776770,
+  decidido con enteros exactos: 92^3 * 128^4 = 209027468361728 > 3775^4 = 203080312890625.
+
+VEREDICTO: CONFIRMADO

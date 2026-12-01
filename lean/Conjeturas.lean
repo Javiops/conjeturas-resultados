@@ -14,3 +14,8 @@ import Conjeturas.Arxiv26070324303.Enunciado
 import Conjeturas.Arxiv26070324303.EnunciadoB
 import Conjeturas.Arxiv26070324303.Equivalencia
 import Conjeturas.Arxiv26070324303.Resultado
+import Conjeturas.Arxiv26090382701.ResultadoAG33
+import Conjeturas.Arxiv26060221002.Enunciado
+import Conjeturas.Arxiv26060221002.EnunciadoB
+import Conjeturas.Arxiv26060221002.Equivalencia
+import Conjeturas.Arxiv26060221002.Resultado
