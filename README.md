@@ -20,6 +20,8 @@ peer review. Corrections and reports of earlier resolutions are welcome as issue
 | **3.** [Fouli et al.’s Sylvester linear-presentation conjecture for graded Möbius algebras](results/fouli-et-al-sylvester-linear-presentation/) | Disproved: STS(15) (known to the authors, unpublished) and AG(3,3) (new) | ✅ |
 | **4.** [Allen–Böttcher–Clemens–Hamann–Skokan–Taraz’s Hamilton-cycle colour-change conjecture](results/allen-et-al-hamilton-cycle-colour-changes/) | Statement as written is false (elementary, k = 3, all n ≥ 4) | ✅ |
 | **5.** [Frankl–Gryaznov–Talebanfard’s conjecture on the number of cliques in hypergraphs](results/frankl-gryaznov-talebanfard-clique-count/) | Disproved for small n (n = 7, 8, 9; r = ℓ = 4) | ✅ |
+| **6.** [Blachar–Pajot–Salez’s conjecture: CD(0,∞) implies CD(0,d) for d-regular graphs](results/blachar-pajot-salez-curvature-dimension/) | Disproved (regular Cayley graphs; one fails CD(0,n) for all n) | ✅ |
+| **7.** [Chen–Parker–Zerbib’s Hilton–Milner conjecture for s-stable families](results/chen-parker-zerbib-stable-hilton-milner/) | Proved for n sufficiently large | ✅ |
 
 | | Meaning |
 | :---: | :--- |

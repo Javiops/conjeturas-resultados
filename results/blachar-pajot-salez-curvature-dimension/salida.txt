@@ -1,0 +1,152 @@
+Verificacion independiente del contraejemplo a la conjetura de Blachar-Pajot-Salez
+Conjetura: si G es d-regular y cumple CD(0,inf), entonces G cumple CD(0,d).
+Delta f(x) = sum_{y~x}(f(y)-f(x)); Gamma1, Gamma2 de Bakry-Emery con el factor 1/2.
+Fichero: contraejemplo.json
+
+==============================================================================
+1. Hipotesis: grafo simple, no dirigido, localmente finito y d-regular
+==============================================================================
+  vertices n = 24, aristas |E| = 72 (pares no ordenados distintos, sin lazos)
+  grado de cada vertice (recalculado) = 6  ->  grafo 6-regular
+  2|E| = 144 = n*d = 144  OK
+  el valor declarado d = 6 coincide con el grado recalculado
+  networkx: mismos vecinos, grados, sin lazos, laplaciano D-A = -(A-D)  OK
+  conexo: True (irrelevante para la condicion local); diametro: 3
+  grafo finito => localmente finito; aristas como pares no ordenados => no dirigido
+  vecinos comunes por arista (tau -> numero de aristas): {0: 24, 2: 48}
+  arista-regular: False (fuera del teorema del articulo)
+
+==============================================================================
+2. Coherencia de las aristas con la descripcion Cay(D_12, S) (informativo)
+==============================================================================
+  S = {x+4, x+8, -x, 4-x, 1-x, 10-x}: cerrado por inversos y sin identidad: True
+  las aristas del JSON coinciden con Cay(D_12, S): True
+
+==============================================================================
+3. Controles de la implementacion (convenciones) en grafos conocidos
+==============================================================================
+  Valores esperados: K_{d+1} es arista-regular con tau = d-1 y, segun el teorema del
+  articulo, n_opt = 4d/(4+tau) (comprobado a mano para K3, K4, K5); los grafos sin
+  triangulos C7, Q3, C6xC6 tienen n_opt = d (Z: Gamma2 = (a/2-b)^2+(e/2-d)^2+(b+d)^2/2;
+  productos cartesianos suman n_opt); Petersen (cintura 5) coincide localmente con el
+  arbol 3-regular, de curvatura 2-d = -1 < 0, luego NO cumple CD(0,inf).
+  K3 = C3 (d=2, tau=1)             CD(0,inf): True  n_opt = 8/5    (esperado True  8/5   )  OK
+  K4 (d=3, tau=2)                  CD(0,inf): True  n_opt = 2      (esperado True  2     )  OK
+  K5 (d=4, tau=3)                  CD(0,inf): True  n_opt = 16/7   (esperado True  16/7  )  OK
+  C7 (d=2, sin triangulos)         CD(0,inf): True  n_opt = 2      (esperado True  2     )  OK
+  Q3 (d=3, sin triangulos)         CD(0,inf): True  n_opt = 3      (esperado True  3     )  OK
+  C6 x C6 (d=4, sin triangulos)    CD(0,inf): True  n_opt = 4      (esperado True  4     )  OK
+  Petersen (d=3, cintura 5)        CD(0,inf): False n_opt = None   (esperado False None  )  OK
+
+==============================================================================
+4. Matriz M_o de Gamma2(.,.)(o) en cada vertice, por dos metodos exactos
+==============================================================================
+  Metodo A: Gamma2(f,f)(o) y Delta f(o) desarrollados simbolicamente (sympy) a partir
+            de las definiciones literales, con f = (f0, ..., f23) simbolos
+  Metodo B: 4 M_o = sum_x L[o][x] H_x - (H_o L + L H_o) con enteros
+  A y B coinciden exactamente en los 24 vertices (todas las entradas de M_o y v_o)
+  Metodo C: 25 funciones enteras aleatorias, Gamma2 literal con Fraction == f^T M_o f en todos los vertices
+  M_o simetrica, M_o 1 = 0, v_o . 1 = 0 y soporte de M_o dentro de B_2(o); |B_2(o)| = [19]
+
+==============================================================================
+5. Hipotesis CD(0,inf): M_o semidefinida positiva en TODOS los vertices
+==============================================================================
+  Criterio 1: factorizacion exacta M_o = L D L^T con D >= 0 (reconstruccion comprobada)
+  Criterio 2: signos alternos del polinomio caracteristico exacto de 4 M_o
+  (lambda_min en coma flotante solo como informacion)
+    v     etiq  |B2|  rango   LDL  polcar  mult0  lambda_min(float)
+    0   (1, 0)    19     18   PSD     PSD      6          -7.16e-16
+    1   (1, 1)    19     18   PSD     PSD      6          -2.45e-16
+    2   (1, 2)    19     18   PSD     PSD      6          -3.12e-16
+    3   (1, 3)    19     18   PSD     PSD      6          -2.07e-16
+    4   (1, 4)    19     18   PSD     PSD      6          -1.81e-17
+    5   (1, 5)    19     18   PSD     PSD      6          -8.95e-17
+    6   (1, 6)    19     18   PSD     PSD      6          -1.55e-15
+    7   (1, 7)    19     18   PSD     PSD      6          -1.73e-15
+    8   (1, 8)    19     18   PSD     PSD      6          -5.59e-16
+    9   (1, 9)    19     18   PSD     PSD      6          -7.22e-16
+   10  (1, 10)    19     18   PSD     PSD      6          -5.80e-16
+   11  (1, 11)    19     18   PSD     PSD      6          -7.61e-16
+   12  (-1, 0)    19     18   PSD     PSD      6          -8.34e-16
+   13  (-1, 1)    19     18   PSD     PSD      6          -3.82e-16
+   14  (-1, 2)    19     18   PSD     PSD      6          -4.51e-16
+   15  (-1, 3)    19     18   PSD     PSD      6          -3.33e-16
+   16  (-1, 4)    19     18   PSD     PSD      6          -2.72e-16
+   17  (-1, 5)    19     18   PSD     PSD      6          -2.15e-16
+   18  (-1, 6)    19     18   PSD     PSD      6          -2.32e-16
+   19  (-1, 7)    19     18   PSD     PSD      6          -2.34e-16
+   20  (-1, 8)    19     18   PSD     PSD      6          -1.80e-16
+   21  (-1, 9)    19     18   PSD     PSD      6          -2.03e-15
+   22 (-1, 10)    19     18   PSD     PSD      6          -5.02e-17
+   23 (-1, 11)    19     18   PSD     PSD      6          -4.15e-16
+  => CD(0,inf) se cumple en los 24 vertices (certificado exacto doble).
+     En cada vertice el nucleo de M_o restringida a B_2(o) son exactamente las constantes.
+
+==============================================================================
+6. Conclusion CD(0,d) con d = 6: n_opt(o) = v_o^T M_o^+ v_o en cada vertice
+==============================================================================
+  CD(0,n) en o <=> v_o en rango(M_o) y n >= n_opt(o)  (M_o PSD).
+  n_opt por LDL (sum w_k^2/D_k) y por Gauss-Jordan de sympy; ademas test PSD exacto de
+  M_o - v_o v_o^T/6 (debe fallar) y de M_o - v_o v_o^T/n_opt (debe cumplirse).
+  v= 0   (1, 0): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v= 1   (1, 1): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v= 2   (1, 2): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v= 3   (1, 3): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v= 4   (1, 4): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v= 5   (1, 5): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v= 6   (1, 6): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v= 7   (1, 7): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v= 8   (1, 8): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v= 9   (1, 9): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v=10  (1, 10): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v=11  (1, 11): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v=12  (-1, 0): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v=13  (-1, 1): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v=14  (-1, 2): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v=15  (-1, 3): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v=16  (-1, 4): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v=17  (-1, 5): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v=18  (-1, 6): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v=19  (-1, 7): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v=20  (-1, 8): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v=21  (-1, 9): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v=22 (-1, 10): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  v=23 (-1, 11): n_opt =   128/21 = 6.095238   n_opt > 6: True   CD(0,6) en o: False
+  Vertices donde falla CD(0,6): 24 de 24
+
+==============================================================================
+7. Testigos explicitos de la violacion de CD(0,d) (definiciones literales, Fraction)
+==============================================================================
+  7a. Testigo propio (f = M_o^+ v_o reescalado a enteros) en el vertice 0 (1, 0):
+      f = [0, 132, -48, 70, 12, 0, 70, 0, 4, 132, 132, -48, -24, 66, 78, 0, 4, 78, 70, 0, -2, 70, 66, 0]
+      Gamma2(f,f)(o) = 2688,  Delta f(o) = 128,  (Delta f(o))^2/6 = 8192/3
+      Gamma2 - (Delta f)^2/6 = -128/3  (< 0: True)
+      (Delta f(o))^2 / Gamma2(f,f)(o) = 128/21 = n_opt  OK
+  7b. Funcion de prueba del JSON (0 fuera de los valores listados), vertice declarado 0:
+      Gamma2(f,f)(o) = 2688  (literal y via M_o, coinciden)
+      Delta f(o)     = 128
+      (Delta f(o))^2/6 = 8192/3
+      Gamma2 - (Delta f)^2/6 = -128/3  (< 0: True)
+      [informativo] valores declarados en el JSON: Gamma2 = 2688, Delta = 128, diferencia = -128/3
+      El testigo del JSON viola CD(0,d) en el vertice declarado: CONFIRMADO
+      coincide con el testigo propio de 7a: True
+      vertices donde este f viola la desigualdad CD(0,6): [0]
+
+==============================================================================
+8. Robustez frente a la normalizacion del laplaciano
+==============================================================================
+  Con Delta normalizado (1/d) sum_y (f(y)-f(x)): Gamma2 = 224/3, (Delta f)^2/6 = 2048/27
+  Gamma2 - (Delta f)^2/6 = -32/27  (< 0: True); escala exacta 1/d^2: True
+  (en un grafo regular, CD(0,n) es invariante al reescalar Delta por una constante)
+
+==============================================================================
+Resumen
+==============================================================================
+  * Grafo simple, no dirigido, finito, 6-regular, n = 24, |E| = 72.
+  * CD(0,inf): M_o PSD en los 24 vertices (LDL^T exacta + polinomio caracteristico).
+  * CD(0,6) falla en 24 vertices; n_opt minimo = 128/21 = 6.095238 > 6.
+  * Testigo entero explicito con Gamma2(f,f)(o) - (Delta f(o))^2/6 = -128/3 < 0.
+  * Grafo no arista-regular (tau por arista: {0: 24, 2: 48}): no contradice el teorema del articulo.
+  * NO verificado aqui: las afirmaciones 'contraejemplo_fuerte_d7' y 'familia_infinita' del JSON (remiten a otros ficheros).
+  Tiempo total: 5.0 s
+VEREDICTO: CONFIRMADO
