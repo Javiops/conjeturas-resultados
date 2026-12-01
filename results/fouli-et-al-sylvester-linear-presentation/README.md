@@ -16,7 +16,9 @@ Sylvester and has a quadratic Möbius algebra that is not linearly presented. So
   [proof that both are equivalent](../../lean/Conjeturas/Arxiv26090382701/Equivalencia.lean),
   [refutation](../../lean/Conjeturas/Arxiv26090382701/Resultado.lean)
 
-Status: ✅ (Lean with standard axioms only, statement double-formalized and proved equivalent).
+Status: ✅ for the STS(15) counterexample (Lean with standard axioms only, statement double-formalized and proved equivalent); 🟢 for AG(3,3) (independent exact-arithmetic verification with integer certificates, no Lean).
+
+> **Update (1 December 2026).** After we wrote to the authors, Jason McCullough replied that they already knew the first example (the STS(15)) but not the second one (AG(3,3)), and that they plan to update the paper. So the STS(15) counterexample is not new: credit for it belongs to the authors. What this page adds is the AG(3,3) counterexample, together with the Lean formalization of the refutation.
 
 ## Definitions
 
