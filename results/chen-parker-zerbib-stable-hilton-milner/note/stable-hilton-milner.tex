@@ -3,8 +3,12 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
 
-\newtheorem{theorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -12,210 +16,295 @@
 \newcommand{\cS}{\mathcal{S}}
 \newcommand{\cF}{\mathcal{F}}
 \newcommand{\cG}{\mathcal{G}}
+\newcommand{\cA}{\mathcal{A}}
 \newcommand{\Bo}{\mathrm{Bo}}
 
-\title{A Hilton--Milner theorem for $s$-stable families for large $n$}
+\title{A Hilton--Milner theorem for $s$-stable sets}
 \author{Javier Andr\'es Garc\'ia Mart\'inez}
 \date{December 2, 2026}
 
 \begin{document}
 
 \begin{abstract}
-In the concluding remarks of \emph{The chromatic number of $3$-stable Kneser graphs}
-(W.-C. Chen, A. Parker and S. Zerbib, arXiv:2607.12912) it is conjectured that, for $k\ge4$ and $n$ large
-enough, every non-star intersecting family of $s$-stable $k$-subsets of $\Z_n$ has at most
-$\max\{|\cG|:\cG\in\cG_{s,k}\}$ members. We prove this for every $s\ge1$, $k\ge4$ and
-$n\ge N_0(s,k)=2+(k-2)\bigl(k^3+\tfrac{k(k-1)}2+2k(k-1)(s-1)\bigr)\le k^3(k+2s)$, and we show that every
-extremal family is one of the families $\cF_{s,k}(x,Y)$. The suggested threshold $n\ge k(2s-1)+1$ remains open.
+A set of residues modulo $n$ is $s$-stable if any two of its elements are at cyclic distance at least $s$. Chen,
+Parker and Zerbib conjectured that, for $k\ge4$ and $n$ large enough, the largest non-trivial (non-star)
+intersecting family of $s$-stable $k$-subsets of $\Z_n$ is attained by a natural analogue of the Hilton--Milner
+family. We prove this conjecture for all $s\ge1$, $k\ge4$ and $n\ge N_0(s,k)$, where
+$N_0(s,k)=2+(k-2)\bigl(k^3+\tfrac{k(k-1)}2+2k(k-1)(s-1)\bigr)\le k^3(k+2s)$, and we show that every extremal family is
+of this form. The proof adapts the method of covering pairs used for the classical Hilton--Milner theorem.
 \end{abstract}
 
 \maketitle
 
-\section{Statement}
+\section{Introduction}
 
-Identify $[n]$ with $\Z_n=\{0,1,\dots,n-1\}$ and let $d(a,b)=\min(|a-b|,\,n-|a-b|)$ be the cyclic distance.
-A set $P\subseteq\Z_n$ is \emph{$s$-stable} if $d(a,b)\ge s$ for all distinct $a,b\in P$; let $\cS$ be the family
-of all $s$-stable $k$-subsets of $\Z_n$. A family is \emph{intersecting} if any two members meet, and a
-\emph{star} if some element lies in all members (the empty family is a star). For a non-empty intersecting family,
-being a non-star is the same as having covering number $\tau\ge2$.
+A family of sets is \emph{intersecting} if any two of its members meet. The Erd\H{o}s--Ko--Rado
+theorem~\cite{EKR} states that an intersecting family of $k$-subsets of an $n$-set has at most $\binom{n-1}{k-1}$
+members when $n\ge2k$, the extremal families being the \emph{stars} (all sets through a fixed point). The
+Hilton--Milner theorem~\cite{HM} determines the largest intersecting families that are not stars: for $n>2k$ they
+have at most $1+\binom{n-1}{k-1}-\binom{n-k-1}{k-1}$ members, attained by taking a $k$-set $Y$, a point $x\notin Y$,
+and all $k$-sets through $x$ that meet $Y$, together with $Y$ itself.
 
-For $Y\in\cS$ and $x\notin Y$ let
+Analogues of these results for families of \emph{separated} or \emph{stable} sets have been studied since Talbot's
+proof of an Erd\H{o}s--Ko--Rado theorem for separated sets on a cycle~\cite{Talbot}. In connection with the
+chromatic number of stable Kneser graphs, Chen, Parker and Zerbib~\cite{CPZ} settled the case $k=3$ of the
+Hilton--Milner problem for $s$-stable sets and conjectured that, for $k\ge4$, the natural Hilton--Milner-type
+families are extremal for large $n$ (Conjecture~\ref{conj:CPZ} below). In this note we prove that conjecture with an
+explicit threshold.
+
+\section{Definitions and statement}
+
+Throughout, $s\ge1$, $k\ge4$ and $n$ are integers, and we identify $[n]=\{1,\dots,n\}$ with $\Z_n=\{0,1,\dots,n-1\}$
+(sending $n$ to $0$). This relabelling preserves all notions below.
+
+\begin{definition}\label{def:basic}
+\begin{enumerate}
+\item The \emph{cyclic distance} of $a,b\in\Z_n$ is $d(a,b)=\min\{|a-b|,\ n-|a-b|\}$, where $a,b$ are read as integers
+in $\{0,\dots,n-1\}$.
+\item A set $P\subseteq\Z_n$ is \emph{$s$-stable} if $d(a,b)\ge s$ for all distinct $a,b\in P$. Let $\cS=\cS(n,k,s)$
+be the family of all $s$-stable $k$-subsets of $\Z_n$.
+\item A family $\cF$ of sets is \emph{intersecting} if $F\cap F'\ne\emptyset$ for all $F,F'\in\cF$, and a \emph{star}
+if some element lies in every member of $\cF$ (in particular the empty family is a star).
+\item A \emph{cover} of $\cF$ is a set $T$ with $T\cap F\ne\emptyset$ for every $F\in\cF$. The \emph{covering number}
+$\tau(\cF)$ is the smallest size of a cover. A non-empty family is a non-star if and only if $\tau(\cF)\ge2$.
+\item For $Y\in\cS$ and $x\in\Z_n\setminus Y$ let
 \[
-\cF_{s,k}(x,Y)=\{Y\}\cup\{G\in\cS:\ x\in G,\ G\cap Y\neq\emptyset\}
+\cF_{s,k}(x,Y)=\{Y\}\cup\{G\in\cS:\ x\in G,\ G\cap Y\ne\emptyset\},
 \]
-(we read ``$F\in$'' for the ``$F\subseteq$'' in the definition), let $\cG_{s,k}$ be the set of these families and
-$M=\max\{|\cG|:\cG\in\cG_{s,k}\}$; by Lemma~\ref{lem:M} the set is non-empty when $n\ge(k+1)s$.
+let $\cG_{s,k}$ be the set of all such families, and let $M=M(n,k,s)=\max\{|\cG|:\cG\in\cG_{s,k}\}$ (this is
+well defined whenever $\cG_{s,k}\neq\emptyset$, in particular for $n\ge(k+1)s$ by Lemma~\ref{lem:M}).
+\end{enumerate}
+\end{definition}
 
-For integers $s\ge1$ and $k\ge4$ define the threshold
+In~\cite{CPZ} the family $\cF_{s,k}(x,Y)$ is written with ``$F\subseteq$'' in place of ``$F\in$''; we read it as
+above. The conjecture of~\cite{CPZ} is the following.
+
+\begin{conjecture}[Chen--Parker--Zerbib~\cite{CPZ}]\label{conj:CPZ}
+Let $k\ge4$ and let $\cF\subseteq\cS$ be a non-star intersecting family with $\tau(\cF)\ge2$. Then, for $n$ large
+enough, $|\cF|\le M$.
+\end{conjecture}
+
+The authors of~\cite{CPZ} suggest that $n\ge k(2s-1)+1$ might suffice. We prove the conjecture with the threshold
 \[
-N_0(s,k)=2+(k-2)\Bigl(k^3+\frac{k(k-1)}2+2k(k-1)(s-1)\Bigr).
+N_0(s,k)=2+(k-2)\Bigl(k^3+\frac{k(k-1)}2+2k(k-1)(s-1)\Bigr),
 \]
-It satisfies $\max\{6,\,(k+1)s,\,2sk-2s+2\}\le N_0(s,k)\le k^3(k+2s)$ (Lemma~\ref{lem:num}); for example
+which satisfies $\max\{6,\,(k+1)s,\,2sk-2s+2\}\le N_0(s,k)\le k^3(k+2s)$ (Lemma~\ref{lem:num}); for example
 $N_0(2,4)=190$ and $N_0(3,4)=238$.
 
 \begin{theorem}\label{thm:main}
 Let $s\ge1$, $k\ge4$ and $n\ge N_0(s,k)$. Every non-star intersecting family $\cF\subseteq\cS$ satisfies
-$|\cF|\le M$. If $|\cF|=M$, then $\cF=\cF_{s,k}(x,Y)$ for some $x$ and $Y$.
+$|\cF|\le M$. Moreover, if $|\cF|=M$, then $\cF=\cF_{s,k}(x,Y)$ for some $Y\in\cS$ and $x\notin Y$.
 \end{theorem}
 
-\noindent\textbf{Notation.} For $T\subseteq\Z_n$ put $\cS(T)=\{G\in\cS:T\subseteq G\}$ and $N(T)=|\cS(T)|$.
-Write $B_2=\binom{n-2}{k-2}$, $B_3=\binom{n-3}{k-3}$, $B_4=\binom{n-4}{k-4}$. The \emph{ball}
-$\Bo(v)=\{w:d(v,w)\le s-1\}=\{v+t: |t|\le s-1\}$ has at most $2s-1$ elements. A pair $\{a,b\}$ is \emph{useful}
-if $d(a,b)\ge s$; a non-useful pair lies in no stable set. A \emph{cover} of $\cF$ is a set meeting every member;
-$U(\cF)$ denotes the set of useful pairs that are covers of $\cF$.
+By Proposition~\ref{prop:sharp} below, every $\cF_{s,k}(x,Y)$ is intersecting and non-star in this range, so $M$ is
+exactly the maximum size of a non-star intersecting subfamily of $\cS$ when $n\ge N_0(s,k)$.
+
+\subsection*{Further notation}
+For $T\subseteq\Z_n$ put $\cS(T)=\{G\in\cS:T\subseteq G\}$ and $N(T)=|\cS(T)|$. Write
+\[
+B_2=\binom{n-2}{k-2},\qquad B_3=\binom{n-3}{k-3},\qquad B_4=\binom{n-4}{k-4},
+\]
+which are positive integers for $n\ge k\ge4$. The \emph{ball} of $v\in\Z_n$ is
+$\Bo(v)=\{w\in\Z_n:d(v,w)\le s-1\}=\{v+t:\ -(s-1)\le t\le s-1\}$; it has at most $2s-1$ elements. A pair $\{a,b\}$ of
+distinct elements is \emph{useful} if $d(a,b)\ge s$; a pair that is not useful is contained in no $s$-stable set.
+For a family $\cF$, let $U(\cF)$ be the set of useful pairs that are covers of $\cF$.
 
 \section{Lemmas}
 
 \begin{lemma}[greedy extension]\label{lem:greedy}
-Let $m\ge0$ and $n\ge(2s-1)(k-1)+m+1$. If $P\subseteq\Z_n$ is $s$-stable with $|P|\le k$ and $X\subseteq\Z_n$
-satisfies $|X|\le m$ and $X\cap P=\emptyset$, then there is $G\in\cS$ with $P\subseteq G$ and $G\cap X=\emptyset$.
+Let $m\ge0$ and $n\ge(2s-1)(k-1)+m+1$. Let $P\subseteq\Z_n$ be $s$-stable with $|P|\le k$, and let $X\subseteq\Z_n$
+with $|X|\le m$ and $X\cap P=\emptyset$. Then there is $G\in\cS$ with $P\subseteq G$ and $G\cap X=\emptyset$.
 \end{lemma}
 \begin{proof}
-Start with $G=P$. While $|G|\le k-1$, the forbidden set $\bigcup_{g\in G}\Bo(g)\cup X$ has at most
-$(2s-1)(k-1)+m<n$ elements; add any $v$ outside it. Then $G\cup\{v\}$ is $s$-stable and disjoint from $X$.
+Start with $G=P$. While $|G|\le k-1$, the set $\bigcup_{g\in G}\Bo(g)\cup X$ has at most $(2s-1)(k-1)+m<n$
+elements, so we may add to $G$ an element $v$ outside it. Then $d(v,g)\ge s$ for all $g\in G$ and $v\notin X$, so the
+new $G$ is $s$-stable and disjoint from $X$. After $k-|P|$ steps, $G\in\cS$.
 \end{proof}
 
-\begin{lemma}[tree of covers]\label{lem:tree}
-Let $\cF\subseteq\cS$ be intersecting and non-star. There is a set $Q$ of at most $k^3$ three-element subsets of
+\begin{lemma}\label{lem:arc}
+If $n\ge3s-2$, then every $s$-stable set has at most two elements in $\Bo(v)$, for every $v\in\Z_n$.
+\end{lemma}
+\begin{proof}
+List $\Bo(v)$ as $v-(s-1),\dots,v+(s-1)$ and let $p<q$ be the positions of two elements of an $s$-stable set in
+this list. Then $q-p\le2s-2$ and their cyclic distance is $\min\{q-p,\ n-(q-p)\}$; since $n-(q-p)\ge n-2s+2\ge s$,
+stability forces $q-p\ge s$. Three such elements would give positions $p<q<r$ with $r-p\ge2s>2s-2$.
+\end{proof}
+
+\begin{lemma}[covering by pairs and triples]\label{lem:tree}
+Let $\cF\subseteq\cS$ be intersecting and non-star. There is a family $Q$ of at most $k^3$ three-element subsets of
 $\Z_n$ such that every $G\in\cF$ contains a member of $U(\cF)$ or a member of $Q$. Consequently
 \[
 |\cF|\le\sum_{T\in U(\cF)}N(T)+\sum_{R\in Q}N(R)\le|U(\cF)|\,B_2+k^3B_3 .
 \]
 \end{lemma}
 \begin{proof}
-Fix $A\in\cF$. For each $a\in A$, $\{a\}$ is not a cover, so fix $B_a\in\cF$ with $a\notin B_a$. For $a\in A$ and
-$b\in B_a$ such that $\{a,b\}$ is not a cover, fix $C_{a,b}\in\cF$ disjoint from $\{a,b\}$, and let $Q$ consist of
-the sets $\{a,b,c\}$ with $c\in C_{a,b}$; then $|Q|\le k^3$. Given $G\in\cF$, pick $a\in G\cap A$ and
-$b\in G\cap B_a$. If $\{a,b\}$ is a cover, it is a pair inside the stable set $G$, hence useful, so
-$\{a,b\}\in U(\cF)$. Otherwise pick $c\in G\cap C_{a,b}$, and $\{a,b,c\}\in Q$ lies in $G$. The bounds
-$N(T)\le B_2$ for $|T|=2$ and $N(R)\le B_3$ for $|R|=3$ are trivial.
+Since $\cF$ is a non-star, it is non-empty; fix $A\in\cF$. For each $a\in A$, $\{a\}$ is not a cover, so we may fix
+$B_a\in\cF$ with $a\notin B_a$. For each $a\in A$ and $b\in B_a$ such that $\{a,b\}$ is not a cover, fix
+$C_{a,b}\in\cF$ with $C_{a,b}\cap\{a,b\}=\emptyset$. Let $Q$ be the family of the sets $\{a,b,c\}$ with $a\in A$,
+$b\in B_a$, $\{a,b\}$ not a cover and $c\in C_{a,b}$; these are $3$-sets, and $|Q|\le k^3$.
+
+Let $G\in\cF$. As $\cF$ is intersecting, there are $a\in G\cap A$ and $b\in G\cap B_a$, and $a\ne b$. If $\{a,b\}$ is
+a cover, it is a pair inside the stable set $G$, hence useful, so $\{a,b\}\in U(\cF)$. Otherwise there is
+$c\in G\cap C_{a,b}$, and $\{a,b,c\}\in Q$ lies in $G$. Hence
+$\cF\subseteq\bigcup_{T\in U(\cF)}\cS(T)\cup\bigcup_{R\in Q}\cS(R)$. Finally $N(T)\le B_2$ for $|T|=2$ and
+$N(R)\le B_3$ for $|R|=3$, since $\cS(T)$ is contained in the family of all $k$-subsets containing $T$.
 \end{proof}
 
 \begin{lemma}\label{lem:maximal}
-Let $n\ge 2sk-2s+2$ and let $\cF\subseteq\cS$ be a \emph{maximal} intersecting family (no $G\in\cS\setminus\cF$
-can be added keeping it intersecting). Then any two members of $U(\cF)$ intersect.
+Let $n\ge2sk-2s+2$ and let $\cF\subseteq\cS$ be a maximal intersecting family, that is, $\cF\cup\{G\}$ is not
+intersecting for any $G\in\cS\setminus\cF$. Then any two members of $U(\cF)$ intersect.
 \end{lemma}
 \begin{proof}
-If $T$ is a cover of $\cF$ and $G\in\cS(T)$, then $\cF\cup\{G\}$ is intersecting, so $G\in\cF$ by maximality.
-Suppose $\{a,b\},\{c,d\}\in U(\cF)$ are disjoint. Lemma~\ref{lem:greedy} with $P=\{a,b\}$, $X=\{c,d\}$ gives
-$G\in\cS(\{a,b\})$ avoiding $c,d$; applying it again with $P=\{c,d\}$, $X=G$, $m=k$ (this needs
-$n\ge(2s-1)(k-1)+k+1=2sk-2s+2$) gives $G'\in\cS(\{c,d\})$ disjoint from $G$. Both $G,G'$ lie in $\cF$, a
-contradiction.
+First, if $T$ is a cover of $\cF$ and $G\in\cS(T)$, then $G$ meets every member of $\cF$ (already $T\subseteq G$
+does), so $\cF\cup\{G\}$ is intersecting and $G\in\cF$ by maximality. Suppose that $\{a,b\},\{c,d\}\in U(\cF)$ are
+disjoint. Lemma~\ref{lem:greedy} with $P=\{a,b\}$ (stable, since the pair is useful), $X=\{c,d\}$ and $m=2$ gives
+$G\in\cS(\{a,b\})$ with $c,d\notin G$. Applying Lemma~\ref{lem:greedy} again with $P=\{c,d\}$, $X=G$ and $m=k$, which
+requires $n\ge(2s-1)(k-1)+k+1=2sk-2s+2$, gives $G'\in\cS(\{c,d\})$ with $G\cap G'=\emptyset$. By the first part,
+$G,G'\in\cF$, contradicting that $\cF$ is intersecting.
 \end{proof}
 
-\begin{lemma}[Hilton--Milner case]\label{lem:HM}
-Let $\cF\subseteq\cS$ be intersecting and non-star, and suppose $x$ lies in at least $k$ members
-$\{x,y_1\},\dots,\{x,y_k\}$ of $U(\cF)$ with the $y_i$ distinct. Then $Y=\{y_1,\dots,y_k\}\in\cF$, $x\notin Y$,
+\begin{lemma}[the Hilton--Milner case]\label{lem:HM}
+Let $\cF\subseteq\cS$ be intersecting and non-star, and suppose that $x\in\Z_n$ lies in $k$ members
+$\{x,y_1\},\dots,\{x,y_k\}$ of $U(\cF)$, with $y_1,\dots,y_k$ distinct. Then $Y=\{y_1,\dots,y_k\}\in\cF$, $x\notin Y$,
 and $\cF\subseteq\cF_{s,k}(x,Y)$.
 \end{lemma}
 \begin{proof}
-Take $G\in\cF$ with $x\notin G$. Each $\{x,y_i\}$ is a cover, so every $y_i\in G$, and $|G|=k$ forces $G=Y$.
-Thus $Y$ is the only member of $\cF$ avoiding $x$; every other member contains $x$ and meets $Y$.
+As $\cF$ is a non-star, there is $G\in\cF$ with $x\notin G$. Each $\{x,y_i\}$ is a cover, so $y_i\in G$ for all $i$,
+and $|G|=k$ forces $G=Y$. Hence $Y$ is the only member of $\cF$ not containing $x$, and $Y\in\cS$, $x\notin Y$. Every
+other member of $\cF$ contains $x$ and meets $Y$, so $\cF\subseteq\cF_{s,k}(x,Y)$.
 \end{proof}
 
 \begin{lemma}\label{lem:pair}
-If $k\ge4$ and $\{x,y\}$ is useful, then $N(\{x,y\})\ge B_2-4(s-1)B_3-n(s-1)B_4$.
+For every useful pair $\{x,y\}$, $N(\{x,y\})\ge B_2-4(s-1)B_3-n(s-1)B_4$.
 \end{lemma}
 \begin{proof}
-The $(k-2)$-subsets $R$ of $\Z_n\setminus\{x,y\}$ are in bijection with the $k$-sets containing $\{x,y\}$; call
-$R$ \emph{bad} if $\{x,y\}\cup R$ is not $s$-stable. Since $d(x,y)\ge s$, a bad $R$ either contains an element
-at distance between $1$ and $s-1$ from $x$ or from $y$ (at most $4(s-1)$ such elements, each in $B_3$ sets $R$), or
-contains a pair $\{u,u+t\}$ with $1\le t\le s-1$ (at most $n(s-1)$ pairs, each in $B_4$ sets $R$).
+The map $R\mapsto\{x,y\}\cup R$ is a bijection from the $(k-2)$-subsets of $\Z_n\setminus\{x,y\}$, of which there
+are $B_2$, onto the $k$-sets containing $\{x,y\}$. Call $R$ \emph{bad} if $\{x,y\}\cup R$ is not $s$-stable. Since
+$d(x,y)\ge s$, a bad $R$ either (i) contains an element $r$ with $1\le d(r,x)\le s-1$ or $1\le d(r,y)\le s-1$, or
+(ii) contains two elements $u,v$ with $1\le d(u,v)\le s-1$. There are at most $4(s-1)$ elements $r$ as in (i), each
+lying in $B_3$ sets $R$; and at most $n(s-1)$ pairs $\{u,u+t\}$ with $1\le t\le s-1$ as in (ii), each contained in
+$B_4$ sets $R$. Every $R$ that is not bad gives a member of $\cS(\{x,y\})$.
 \end{proof}
 
 \begin{lemma}\label{lem:M}
-If $k\ge4$ and $n\ge(k+1)s$, then $Y_0=\{s,2s,\dots,ks\}\in\cS$, $0\notin Y_0$, and
+Let $n\ge(k+1)s$, $x_0=0$ and $Y_0=\{s,2s,\dots,ks\}$. Then $Y_0\in\cS$, $x_0\notin Y_0$, and
 \[
-M\ \ge\ |\cF_{s,k}(0,Y_0)|\ \ge\ 1+k\bigl(B_2-4(s-1)B_3-n(s-1)B_4\bigr)-\tbinom k2B_3 .
+M\ \ge\ |\cF_{s,k}(x_0,Y_0)|\ \ge\ 1+k\bigl(B_2-4(s-1)B_3-n(s-1)B_4\bigr)-\tbinom k2B_3 .
 \]
 \end{lemma}
 \begin{proof}
-For $1\le i<j\le k$ we have $(j-i)s\ge s$ and $n-(j-i)s\ge 2s$, and $d(0,js)\ge s$ since $n-ks\ge s$; so $Y_0$
-is stable and each $\{0,y\}$, $y\in Y_0$, is useful. Let $\mathcal A_y=\cS(\{0,y\})$; then
-$\cF_{s,k}(0,Y_0)=\{Y_0\}\sqcup\bigcup_y\mathcal A_y$, and by Bonferroni,
-$|\bigcup_y\mathcal A_y|\ge\sum_y|\mathcal A_y|-\sum_{y<y'}|\mathcal A_y\cap\mathcal A_{y'}|$ with
-$|\mathcal A_y\cap\mathcal A_{y'}|=N(\{0,y,y'\})\le B_3$. Apply Lemma~\ref{lem:pair}.
+For $1\le i<j\le k$ we have $(j-i)s\ge s$ and $n-(j-i)s\ge n-(k-1)s\ge2s$, so $d(is,js)\ge s$; and
+$d(0,js)=\min\{js,\,n-js\}\ge s$ because $n-ks\ge s$. Thus $Y_0\in\cS$, $0\notin Y_0$, and each pair $\{0,y\}$ with
+$y\in Y_0$ is useful. Put $\cA_y=\cS(\{0,y\})$. Then $\cF_{s,k}(0,Y_0)$ is the disjoint union of $\{Y_0\}$ and
+$\bigcup_{y\in Y_0}\cA_y$, and by the Bonferroni inequality
+\[
+\Bigl|\bigcup_{y\in Y_0}\cA_y\Bigr|\ \ge\ \sum_{y}|\cA_y|-\sum_{y<y'}|\cA_y\cap\cA_{y'}| ,
+\]
+where $|\cA_y\cap\cA_{y'}|=N(\{0,y,y'\})\le B_3$. Lemma~\ref{lem:pair} bounds each $|\cA_y|$ from below.
 \end{proof}
 
 \begin{lemma}\label{lem:num}
-If $s\ge1$, $k\ge4$ and $n\ge N_0(s,k)$, then
+Let $s\ge1$ and $k\ge4$. Then $\max\{6,(k+1)s,2sk-2s+2\}\le N_0(s,k)\le k^3(k+2s)$, and for every $n\ge N_0(s,k)$,
 \begin{equation}\label{eq:I}
-1+k\bigl(B_2-4(s-1)B_3-n(s-1)B_4\bigr)-\tbinom k2B_3\ >\ (k-1)B_2+k^3B_3 ,
+1+k\bigl(B_2-4(s-1)B_3-n(s-1)B_4\bigr)-\tbinom k2B_3\ >\ (k-1)B_2+k^3B_3 .
 \end{equation}
-and $\max\{6,(k+1)s,2sk-2s+2\}\le N_0(s,k)\le k^3(k+2s)$.
 \end{lemma}
 \begin{proof}
-Let $C=k^3+\frac{k(k-1)}2+2k(k-1)(s-1)$, so $N_0=2+(k-2)C$. From $B_2=\frac{n-2}{k-2}B_3$ we get $B_2\ge CB_3$, and
-from $B_4=\frac{k-3}{n-3}B_3$ and $\frac n{n-3}\le2$ we get $k(s-1)nB_4\le 2k(k-3)(s-1)B_3$. Hence the left side minus
-the right side of \eqref{eq:I} is at least
-\[
-1+\Bigl(C-k^3-\tfrac{k(k-1)}2-4k(s-1)-2k(k-3)(s-1)\Bigr)B_3=1>0,
-\]
-because $4k(s-1)+2k(k-3)(s-1)=2k(k-1)(s-1)$. For the bounds on $N_0$: $N_0-2\ge(k-2)k^3+2(k-2)k(k-1)(s-1)\ge
-2(k-1)+2(k-1)(s-1)$, so $N_0\ge 2sk-2s+2\ge(k+1)s$, and $N_0\ge2+2\cdot64>6$. For the upper bound,
-$(k-2)k^3=k^4-2k^3$, $(k-2)\frac{k(k-1)}2<\frac{k^3}2$ and $2(k-2)k(k-1)(s-1)\le2k^3(s-1)$, so
+Write $N_0=2+(k-2)C$ with $C=k^3+\frac{k(k-1)}2+2k(k-1)(s-1)$, an integer. Since $k\ge4$,
+$N_0-2\ge(k-2)k^3+2(k-2)k(k-1)(s-1)\ge2(k-1)+2(k-1)(s-1)$, so $N_0\ge2sk-2s+2\ge(k+1)s$ (the last inequality is
+$(k-3)s+2\ge0$), and $N_0\ge2+2\cdot64>6$. For the upper bound, $(k-2)k^3=k^4-2k^3$,
+$(k-2)\frac{k(k-1)}2<\frac{k^3}2$ and $2(k-2)k(k-1)(s-1)\le2k^3(s-1)$, so
 $N_0<k^4-2k^3+\frac{k^3}2+2k^3s-2k^3+2\le k^4+2sk^3$.
+
+Now let $n\ge N_0$. The identities $B_2=\frac{n-2}{k-2}B_3$ and $B_4=\frac{k-3}{n-3}B_3$ hold for $n\ge k\ge4$. As
+$\frac{n-2}{k-2}\ge\frac{N_0-2}{k-2}=C$, we get $B_2\ge CB_3$; and as $n\ge6$ gives $\frac n{n-3}\le2$, we get
+$k(s-1)nB_4\le2k(k-3)(s-1)B_3$. Therefore the left-hand side of \eqref{eq:I} minus the right-hand side equals
+\[
+1+B_2-\Bigl(k^3+\tbinom k2+4k(s-1)\Bigr)B_3-k(s-1)nB_4\ \ge\
+1+\Bigl(C-k^3-\tfrac{k(k-1)}2-4k(s-1)-2k(k-3)(s-1)\Bigr)B_3=1,
+\]
+because $4k(s-1)+2k(k-3)(s-1)=2k(k-1)(s-1)$.
 \end{proof}
 
 \begin{lemma}\label{lem:pairs}
-A family of pairwise intersecting $2$-sets in which every element lies in at most $k-1$ pairs, $k\ge4$, has at most
-$k-1$ members.
+Let $\mathcal U$ be a family of pairwise intersecting $2$-sets in which every element lies in at most $k-1$ members,
+where $k\ge4$. Then $|\mathcal U|\le k-1$.
 \end{lemma}
 \begin{proof}
-If all pairs share an element, there are at most $k-1$. Otherwise there are pairs $\{a,b\},\{a,c\}$ and a pair
-avoiding $a$, which must be $\{b,c\}$; every further pair meets all three, hence is one of them. So there are at
-most $3\le k-1$ pairs.
+If all members of $\mathcal U$ share an element, then $|\mathcal U|\le k-1$. Otherwise $\mathcal U$ contains two pairs
+$\{a,b\},\{a,c\}$ with $b\ne c$ and a pair not containing $a$; the latter meets both outside $a$, so it is $\{b,c\}$.
+Any further member meets $\{a,b\},\{a,c\},\{b,c\}$ and therefore contains two of $a,b,c$, so it is one of these three
+pairs. Hence $|\mathcal U|=3\le k-1$.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:main}}
 
-Let $\cF\subseteq\cS$ be intersecting and non-star, and extend it to a maximal intersecting family
-$\cF^*\subseteq\cS$; $\cF^*$ is also non-star. Let $U=U(\cF^*)$.
+Let $n\ge N_0(s,k)$ and let $\cF\subseteq\cS$ be a non-star intersecting family. By Lemma~\ref{lem:num},
+$n\ge(k+1)s$, so $M$ is defined, and $n\ge2sk-2s+2$. Since $\cS$ is finite, $\cF$ is contained in a maximal
+intersecting family $\cF^*\subseteq\cS$, which is again a non-star (an element in all members of $\cF^*$ would lie
+in all members of $\cF$). Let $U=U(\cF^*)$.
 
-\emph{Case A: some $x$ lies in at least $k$ members of $U$.} By Lemma~\ref{lem:HM},
-$\cF\subseteq\cF^*\subseteq\cF_{s,k}(x,Y)$, so $|\cF|\le M$.
+\emph{Case A: some element $x$ lies in at least $k$ members of $U$.} By Lemma~\ref{lem:HM} applied to $\cF^*$,
+$\cF\subseteq\cF^*\subseteq\cF_{s,k}(x,Y)\in\cG_{s,k}$, so $|\cF|\le M$.
 
-\emph{Case B: every element lies in at most $k-1$ members of $U$.} By Lemma~\ref{lem:num}, $n\ge 2sk-2s+2$, so by
-Lemmas~\ref{lem:maximal} and~\ref{lem:pairs}, $|U|\le k-1$. Lemmas~\ref{lem:tree}, \ref{lem:num} and \ref{lem:M} give
+\emph{Case B: every element lies in at most $k-1$ members of $U$.} By Lemma~\ref{lem:maximal} the members of $U$
+pairwise intersect, so $|U|\le k-1$ by Lemma~\ref{lem:pairs}. Lemma~\ref{lem:tree}, inequality \eqref{eq:I} and
+Lemma~\ref{lem:M} give
 \[
 |\cF|\le|\cF^*|\le(k-1)B_2+k^3B_3<1+k\bigl(B_2-4(s-1)B_3-n(s-1)B_4\bigr)-\tbinom k2B_3\le M .
 \]
 
-\emph{Equality.} If $|\cF|=M$, then $|\cF^*|\ge M$, so $\cF^*$ is not in Case B; hence
-$\cF\subseteq\cF^*\subseteq\cF_{s,k}(x,Y)$ with $|\cF_{s,k}(x,Y)|\le M=|\cF|$, and $\cF=\cF_{s,k}(x,Y)$.
-\qed
+\emph{Extremal families.} Suppose $|\cF|=M$. Then $|\cF^*|\ge M$, so $\cF^*$ is not in Case B, and Case A gives
+$\cF\subseteq\cF^*\subseteq\cF_{s,k}(x,Y)$ with $|\cF_{s,k}(x,Y)|\le M=|\cF|$. Hence $\cF=\cF_{s,k}(x,Y)$. \qed
 
 \section{Remarks}
 
-\begin{remark}
-For $n\ge2sk-2s+2$ every $\cF_{s,k}(x,Y)$ is intersecting and non-star (its members containing $x$ meet in $x$
-and meet $Y$; a point $z\notin Y$ is avoided by $Y$, and for $z\in Y$, at least $k-2\ge2$ elements of $Y$ are at distance $\ge s$ from $x$, and
-Lemma~\ref{lem:greedy} with $P=\{x,y'\}$, $y'\ne z$, and $X=\{z\}$ gives a member avoiding $z$). So $M$ is exactly
-the maximum for $n\ge N_0(s,k)$.
-\end{remark}
+\begin{proposition}\label{prop:sharp}
+If $n\ge2sk-2s+2$, every $\cF_{s,k}(x,Y)$ is an intersecting non-star subfamily of $\cS$.
+\end{proposition}
+\begin{proof}
+Members containing $x$ meet each other at $x$ and meet $Y$ by definition, so the family is intersecting. Let
+$z\in\Z_n$; we find a member avoiding $z$. If $z\notin Y$, the member $Y$ avoids $z$. If $z\in Y$: since
+$n\ge2sk-2s+2\ge3s-2$, Lemma~\ref{lem:arc} shows that at most two elements of $Y$ lie in $\Bo(x)$, so at least
+$k-2\ge2$ elements of $Y$ are at distance at least $s$ from $x$; choose such a $y'\ne z$. Lemma~\ref{lem:greedy} with
+$P=\{x,y'\}$, $X=\{z\}$ and $m=1$ gives $G\in\cS$ with $x,y'\in G$ and $z\notin G$, and $G\in\cF_{s,k}(x,Y)$.
+\end{proof}
 
 \begin{remark}
-The hypothesis $k\ge4$ is used only in Lemma~\ref{lem:pairs} (so that a ``triangle'' of three pairwise
-intersecting covers is below $k-1$) and for $B_4$. For $s=1$ the theorem is the Hilton--Milner theorem for large
-$n$; note that for $s=1$ the threshold $n\ge k(2s-1)+1=k+1$ cannot hold in general, since for $n=k+2$ the family
-of all $k$-subsets of $[k+2]$ is intersecting and non-star with $\binom{k+2}2>1+\binom{k+1}2=M$ members. For
-$s\ge2$ the threshold $n\ge k(2s-1)+1$ remains open; the losses in the argument (the term $k^3B_3$ and the
-stability corrections) are of order $n^{k-3}$ against a gap of order $n^{k-2}$, which is why the proof needs
-$n\gtrsim k^4+sk^3$.
+The hypothesis $k\ge4$ is used in Lemma~\ref{lem:pairs} (a triangle of three pairwise intersecting covers has fewer
+than $k$ members) and for $B_4$. For $s=1$ every set is stable and Theorem~\ref{thm:main} is the Hilton--Milner
+theorem for large $n$; note that for $s=1$ the bound cannot hold for all $n\ge k(2s-1)+1=k+1$, since for $n=k+2$ the
+family of all $k$-subsets of $[k+2]$ is intersecting and non-star with $\binom{k+2}2>1+\binom{k+1}2=M$ members. For
+$s\ge2$ the threshold $n\ge k(2s-1)+1$ suggested in~\cite{CPZ} remains open. The losses in our argument (the term
+$k^3B_3$ in Lemma~\ref{lem:tree} and the stability corrections in Lemma~\ref{lem:pair}) are of order $n^{k-3}$ against
+a gap of order $n^{k-2}$, which is why the proof needs $n$ of order $k^4+sk^3$.
 \end{remark}
 
 \begin{remark}[computations]
-Exact computations (CP-SAT) of the maximum size of a non-star intersecting family of $s$-stable $k$-sets agree
-with $M$ for $(s,k)=(2,4)$, $10\le n\le14$; $(3,4)$, $15\le n\le18$; $(2,5)$, $n=12,13$; for instance $M=49$ for
-$(s,k,n)=(2,4,13)$. They are consistent with the suggested threshold, but are not part of the proof.
+Exact computations (with an integer-programming solver) of the largest non-star intersecting family of $s$-stable
+$k$-sets agree with $M$ for $(s,k)=(2,4)$ and $10\le n\le14$, for $(s,k)=(3,4)$ and $15\le n\le18$, and for
+$(s,k)=(2,5)$ and $n\in\{12,13\}$; for instance $M=49$ for $(s,k,n)=(2,4,13)$. They are consistent with the suggested
+threshold, but are not used in the proof.
 \end{remark}
 
 \begin{remark}[formal verification]
-The theorem (in the form ``for all $s\ge2$, $k\ge4$ there is $N$ such that for all $n\ge N$, every non-star
-intersecting family of $s$-stable $k$-subsets of $\Z_n$ has at most $\max_{\cG\in\cG_{s,k}}|\cG|$ members'') has been
-formalized and proved in Lean~4 with Mathlib, using only the standard axioms, with the explicit threshold
-$N=k\bigl(k^3+k(k+8s)+4sk^2\bigr)+(4s+1)k+k+8$. The uniqueness statement is not formalized. The files are at
+The statement ``for all $s\ge2$ and $k\ge4$ there is $N$ such that for all $n\ge N$ every non-star intersecting
+family of $s$-stable $k$-subsets of $\Z_n$ has at most $\max_{\cG\in\cG_{s,k}}|\cG|$ members'' has been formalized and
+proved in Lean~4 with Mathlib, using only the standard axioms, with the explicit threshold
+$N=k\bigl(k^3+k(k+8s)+4sk^2\bigr)+(4s+1)k+k+8$. The characterization of the extremal families is not formalized. The
+files are available at
 \url{https://github.com/Javiops/conjeturas-resultados/tree/main/results/chen-parker-zerbib-stable-hilton-milner}.
 \end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{CPZ} W.-C. Chen, A. Parker and S. Zerbib, \emph{The chromatic number of $3$-stable Kneser graphs},
+arXiv:2607.12912 (2026).
+\bibitem{EKR} P. Erd\H{o}s, C. Ko and R. Rado, \emph{Intersection theorems for systems of finite sets}, Quart. J. Math.
+Oxford Ser. (2) 12 (1961), 313--320.
+\bibitem{HM} A. J. W. Hilton and E. C. Milner, \emph{Some intersection theorems for systems of finite sets}, Quart. J.
+Math. Oxford Ser. (2) 18 (1967), 369--384.
+\bibitem{Talbot} J. Talbot, \emph{Intersecting families of separated sets}, J. London Math. Soc. (2) 68 (2003),
+37--51; arXiv:math/0211314.
+\end{thebibliography}
 
 \end{document}
