@@ -22,6 +22,7 @@ peer review. Corrections and reports of earlier resolutions are welcome as issue
 | **5.** [Frankl–Gryaznov–Talebanfard’s conjecture on the number of cliques in hypergraphs](results/frankl-gryaznov-talebanfard-clique-count/) | Disproved for small n (n = 7, 8, 9; r = ℓ = 4) | ✅ |
 | **6.** [Blachar–Pajot–Salez’s conjecture: CD(0,∞) implies CD(0,d) for d-regular graphs](results/blachar-pajot-salez-curvature-dimension/) | Disproved (regular Cayley graphs; one fails CD(0,n) for all n) | ✅ |
 | **7.** [Chen–Parker–Zerbib’s Hilton–Milner conjecture for s-stable families](results/chen-parker-zerbib-stable-hilton-milner/) | Proved for n sufficiently large | ✅ |
+| **8.** [Swanepoel’s conjecture on the equilateral dimension of the tropical norm](results/swanepoel-tropical-equilateral-dimension/) | Proved | ✅ |
 
 | | Meaning |
 | :---: | :--- |
