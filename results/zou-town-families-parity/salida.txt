@@ -1,0 +1,124 @@
+
+==============================================================================
+1. Lectura y validación del objeto (contraejemplo.json)
+==============================================================================
+  k = 6, a = 3, b = 3, n = 20; la familia tiene M = 5 miembros:
+    F_1 = [1, 3, 5, 6, 10, 11, 15, 16, 19]
+    F_2 = [1, 2, 4, 6, 7, 11, 12, 17, 20]
+    F_3 = [2, 3, 5, 7, 8, 12, 13, 16, 18]
+    F_4 = [1, 3, 4, 8, 9, 13, 14, 17, 19]
+    F_5 = [2, 4, 5, 9, 10, 14, 15, 18, 20]
+  Todos los elementos son enteros de [n] = {1,...,n}, sin repeticiones dentro de cada
+  conjunto, y los conjuntos son distintos dos a dos.
+
+==============================================================================
+2. Hipótesis de la conjetura
+==============================================================================
+  [OK] k >= 2
+  [OK] n >= k
+  [OK] 0 <= a <= k-1
+  [OK] b = a (la conjetura trata de m_{k,n}(a,a))
+  [OK] n >= k + a  (20 >= 9)
+  El caso demostrado en el artículo (n ≡ 0 mod k y a = 0) NO aplica: n mod k = 2, a = 3.
+
+==============================================================================
+3. La familia es (a,a)-town mod k: tres cálculos independientes
+==============================================================================
+  Tamaños e intersecciones coinciden con conjuntos, máscaras de bits y matriz A·A^T.
+  Matriz de Gram (diagonal = |F_i|, fuera = |F_i ∩ F_j|):
+      9   3   3   3   3
+      3   9   3   3   3
+      3   3   9   3   3
+      3   3   3   9   3
+      3   3   3   3   9
+  Tamaños mod 6: [3, 3, 3, 3, 3]  (todos = 3)
+  Intersecciones mod 6: [3]  (todas = 3)
+  => familia (3,3)-town mod 6 válida en [20]: m_{6,20}(3,3) >= 5.
+
+==============================================================================
+4. Validación del método A contra fuerza bruta (instancias pequeñas)
+==============================================================================
+  Fuerza bruta: grafo explícito del enunciado + clique máximo (networkx).
+    (k,a,b,n) = (6,3,3, 9): |V| =    85, clique máx = 2, cliques maximales = 2; Venn = 2   [0.0 s]
+    (k,a,b,n) = (6,3,3,11): |V| =   220, clique máx = 2, cliques maximales = 2; Venn = 2   [0.0 s]
+    (k,a,b,n) = (6,3,3,13): |V| =  1001, clique máx = 2; Venn = 2   [0.3 s]
+    (k,a,b,n) = (6,3,3,15): |V| =  5461, clique máx = 4; Venn = 4   [8.2 s]
+    (k,a,b,n) = (2,0,0, 4): |V| =     8, clique máx = 4, cliques maximales = 4; Venn = 4   [0.0 s]
+    (k,a,b,n) = (2,0,0, 5): |V| =    16, clique máx = 4, cliques maximales = 4; Venn = 4   [0.0 s]
+    (k,a,b,n) = (2,1,1, 5): |V| =    16, clique máx = 4, cliques maximales = 4; Venn = 4   [0.0 s]
+    (k,a,b,n) = (2,1,1, 6): |V| =    32, clique máx = 4, cliques maximales = 4; Venn = 4   [0.0 s]
+    (k,a,b,n) = (3,0,0, 6): |V| =    22, clique máx = 4, cliques maximales = 4; Venn = 4   [0.0 s]
+    (k,a,b,n) = (3,0,0, 8): |V| =    85, clique máx = 4, cliques maximales = 4; Venn = 4   [0.0 s]
+    (k,a,b,n) = (3,1,1, 7): |V| =    43, clique máx = 4, cliques maximales = 4; Venn = 4   [0.0 s]
+    (k,a,b,n) = (3,1,1, 9): |V| =   171, clique máx = 4, cliques maximales = 4; Venn = 4   [0.1 s]
+    (k,a,b,n) = (3,2,2, 8): |V| =    85, clique máx = 4, cliques maximales = 4; Venn = 4   [0.0 s]
+    (k,a,b,n) = (3,2,2, 9): |V| =   171, clique máx = 4, cliques maximales = 4; Venn = 4   [0.1 s]
+    (k,a,b,n) = (4,0,0, 8): |V| =    72, clique máx = 4, cliques maximales = 4; Venn = 4   [0.0 s]
+    (k,a,b,n) = (4,1,1, 9): |V| =   136, clique máx = 4, cliques maximales = 4; Venn = 4   [0.0 s]
+    (k,a,b,n) = (4,2,2,10): |V| =   256, clique máx = 4, cliques maximales = 4; Venn = 4   [0.0 s]
+    (k,a,b,n) = (4,3,3,10): |V| =   240, clique máx = 2, cliques maximales = 2; Venn = 2   [0.1 s]
+    (k,a,b,n) = (5,0,0,10): |V| =   254, clique máx = 4, cliques maximales = 4; Venn = 4   [0.1 s]
+    (k,a,b,n) = (5,2,2,11): |V| =   385, clique máx = 2, cliques maximales = 2; Venn = 2   [0.1 s]
+    (k,a,b,n) = (2,1,0, 5): |V| =    16, clique máx = 5, cliques maximales = 5; Venn = 5   [0.0 s]
+    (k,a,b,n) = (3,1,0, 6): |V| =    21, clique máx = 6, cliques maximales = 6; Venn = 6   [0.0 s]
+    (k,a,b,n) = (3,2,0, 6): |V| =    21, clique máx = 3, cliques maximales = 3; Venn = 3   [0.0 s]
+    (k,a,b,n) = (3,0,1, 7): |V| =    43, clique máx = 7, cliques maximales = 7; Venn = 7   [0.4 s]
+    (k,a,b,n) = (3,2,1, 7): |V| =    42, clique máx = 6, cliques maximales = 6; Venn = 6   [0.0 s]
+    (k,a,b,n) = (4,1,0, 5): |V| =     6, clique máx = 5, cliques maximales = 5; Venn = 5   [0.0 s]
+    (k,a,b,n) = (4,2,0, 8): |V| =    56, clique máx = 4, cliques maximales = 4; Venn = 4   [0.0 s]
+    (k,a,b,n) = (4,3,1, 8): |V| =    64, clique máx = 7, cliques maximales = 7; Venn = 7   [0.1 s]
+    (k,a,b,n) = (6,2,4,11): |V| =   220, clique máx = 1, cliques maximales = 1; Venn = 1   [0.0 s]
+  Las 29 instancias coinciden.
+
+==============================================================================
+5. Método A: m_{6,20}(3,3) exacto por órbitas de vectores de Venn
+==============================================================================
+  Órbitas (familias salvo simetría) por tamaño de familia: {1: 3, 2: 4, 3: 6, 4: 5, 5: 2}
+  No hay ninguna familia de tamaño 6.  =>  m_{6,20}(3,3) = 5   [0.04 s]
+  La familia del archivo pertenece a una de las 2 órbitas de tamaño 5.
+  Cada órbita de tamaño 5, realizada explícitamente, es una familia válida.
+  Contexto: m_{6,n}(3,3) para n = 9..20:
+    n=9: 2, n=10: 2, n=11: 2, n=12: 2, n=13: 2, n=14: 2, n=15: 4, n=16: 4, n=17: 4, n=18: 4, n=19: 4, n=20: 5
+
+==============================================================================
+6. Método B: modelo entero CP-SAT sobre regiones de Venn
+==============================================================================
+  ¿Familia de tamaño 5?  CP-SAT: OPTIMAL   [0.7 s]
+    (su solución, realizada como familia explícita, se comprueba válida)
+  ¿Familia de tamaño 6?  CP-SAT: INFEASIBLE   [8.8 s]
+  => CP-SAT coincide: no hay familia de tamaño 6.
+
+==============================================================================
+7. Método C: certificado legible con enteros exactos
+==============================================================================
+  Tamaños posibles (s en [0,20], s ≡ 3 mod 6): [3, 9, 15]
+  Intersecciones posibles |F ∩ F'| para F ≠ F' (rango [max(0,s+t-n), min(s,t)],
+  ≡ 3 mod 6, y < s si s = t):
+    tamaños ( 3, 3): []
+    tamaños ( 3, 9): [3]
+    tamaños ( 3,15): [3]
+    tamaños ( 9, 9): [3]
+    tamaños ( 9,15): [9]
+    tamaños (15,15): []
+  Clases con a lo sumo UN miembro (ninguna intersección posible entre dos de ellas): [3, 15]
+  Clases que admiten varios miembros: [9]
+  => dos 9-conjuntos distintos se cortan exactamente en 3 puntos.
+  Una familia de tamaño 6 tendría al menos 6 - 2 = 4 conjuntos de tamaño 9.
+  Caso con un 3-conjunto S: |S ∩ G| ∈ [3] obliga S ⊆ G para cada 9-conjunto G; como |G ∩ G'| = 3 = |S|, G ∩ G' = S, y los G \ S son 6-conjuntos disjuntos dos a dos fuera de S (17 puntos): a lo sumo 17 // 6 = 2 < 4: contradicción.
+  Caso con un 15-conjunto T: |G ∩ T| ∈ [9] obliga G ⊆ T para cada 9-conjunto G, así que viven en 15 puntos. Desigualdad de grados con N=15, p=3, c=1: 30 < 36; luego a lo sumo 2 < 4: contradicción.
+  Caso sin conjuntos de clases unitarias: 6 conjuntos de tamaño 9 en N=20 puntos. Desigualdad de grados con p=6, c=2: 120 < 126; luego a lo sumo 5 < 6: contradicción.
+  => Certificado: no existe familia de tamaño 6; m <= 5.
+  Identidades del lema comprobadas en la familia: sum d_x = 45, sum d_x(d_x-1) = 60; grados = {2: 15, 3: 5} (grado: nº de puntos).
+  (Cauchy-Schwarz para 6 conjuntos de tamaño 9: (6·9)^2 = 2916 > 20·(6·9 + 6·5·3) = 2880: True)
+
+==============================================================================
+8. Conclusión
+==============================================================================
+  Cota inferior: familia explícita válida de tamaño 5.
+  Cota superior: no existe familia de tamaño 6 (A exhaustivo exacto; C certificado; B CP-SAT coincide).
+  => m_{6,20}(3,3) = 5, con n = 20 >= k + a = 9.
+  5 mod 2 = 1: m es IMPAR, luego la conclusión de la conjetura falla.
+  (El archivo afirma tamano_familia = 5; recalculado: 5.)
+  (El archivo afirma m_k_n_a_a = 5; recalculado: 5.)
+  Tiempo total: 19.2 s
+VEREDICTO: CONFIRMADO
