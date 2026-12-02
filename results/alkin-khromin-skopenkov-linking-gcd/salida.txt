@@ -1,0 +1,21 @@
+patron (0, 1, 2) (3, 4, 5)  c = 0  (n1,n2,n3) = [9, 0, 0]
+patron (0, 1, 3) (2, 4, 5)  c = 0  (n1,n2,n3) = [5, 4, 0]
+patron (0, 1, 4) (2, 3, 5)  c = 0  (n1,n2,n3) = [3, 4, 2]
+patron (0, 1, 5) (2, 3, 4)  c = 0  (n1,n2,n3) = [3, 0, 6]
+patron (0, 2, 3) (1, 4, 5)  c = 0  (n1,n2,n3) = [3, 4, 2]
+patron (0, 2, 4) (1, 3, 5)  c = -1  (n1,n2,n3) = [1, 6, 2]
+patron (0, 2, 5) (1, 3, 4)  c = 0  (n1,n2,n3) = [1, 4, 4]
+patron (0, 3, 4) (1, 2, 5)  c = 0  (n1,n2,n3) = [1, 4, 4]
+patron (0, 3, 5) (1, 2, 4)  c = 0  (n1,n2,n3) = [1, 4, 4]
+patron (0, 4, 5) (1, 2, 3)  c = 0  (n1,n2,n3) = [3, 0, 6]
+(1)-(2) OK: c impar solo en el patron alternante; (n1,n2,n3) = (1,0,0) mod 2 en los 10 patrones
+beta = (0, 0, 0)  terna mala: [(0, 1, 2), (3, 4, 5), (6, 7, 8)]  enlaces mod 2: [0, 0, 0]  (ternas malas en total: 207 de 280)
+beta = (0, 0, 1)  terna mala: [(0, 1, 2), (3, 4, 5), (6, 7, 8)]  enlaces mod 2: [0, 0, 0]  (ternas malas en total: 207 de 280)
+beta = (0, 1, 0)  terna mala: [(0, 1, 2), (3, 4, 5), (6, 7, 8)]  enlaces mod 2: [0, 0, 0]  (ternas malas en total: 207 de 280)
+beta = (0, 1, 1)  terna mala: [(0, 1, 2), (3, 4, 5), (6, 7, 8)]  enlaces mod 2: [0, 0, 0]  (ternas malas en total: 207 de 280)
+beta = (1, 0, 0)  terna mala: [(0, 3, 6), (1, 4, 7), (2, 5, 8)]  enlaces mod 2: [0, 0, 0]  (ternas malas en total: 1 de 280)
+beta = (1, 0, 1)  terna mala: [(0, 3, 6), (1, 4, 7), (2, 5, 8)]  enlaces mod 2: [0, 0, 0]  (ternas malas en total: 1 de 280)
+beta = (1, 1, 0)  terna mala: [(0, 3, 6), (1, 4, 7), (2, 5, 8)]  enlaces mod 2: [0, 0, 0]  (ternas malas en total: 1 de 280)
+beta = (1, 1, 1)  terna mala: [(0, 3, 6), (1, 4, 7), (2, 5, 8)]  enlaces mod 2: [0, 0, 0]  (ternas malas en total: 1 de 280)
+(3) OK: para los 8 valores de beta hay una terna con los tres enlaces pares
+(4) OK: 30 embeddings lineales aleatorios de K_9 tienen lk mod 2 en c + im(M) mod 2; rango de M mod 2 = 189 de 840 filas; vectores aleatorios en el subespacio: 0/30

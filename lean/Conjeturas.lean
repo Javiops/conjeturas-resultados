@@ -39,3 +39,9 @@ import Conjeturas.Arxiv26072229701.Enunciado
 import Conjeturas.Arxiv26072229701.EnunciadoB
 import Conjeturas.Arxiv26072229701.Equivalencia
 import Conjeturas.Arxiv26072229701.Resultado
+import Conjeturas.Arxiv26100411001.Enunciado
+import Conjeturas.Arxiv26100411001.EnunciadoB
+import Conjeturas.Arxiv26100411001.Equivalencia
+import Conjeturas.Arxiv26100411001.Hipotesis
+import Conjeturas.Arxiv26100411001.Resultado
+import Conjeturas.Arxiv26100411001.ResultadoCondicional

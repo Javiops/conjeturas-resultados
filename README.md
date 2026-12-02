@@ -1,10 +1,11 @@
 # Open conjectures settled with AI agents, verified in Lean
 
 Counterexamples and proofs for open conjectures from recent papers (mostly combinatorics and algebraic
-combinatorics). The results are found by AI agents (Claude), and nothing here relies on trusting them. Every
-counterexample is recomputed from scratch by an independent verifier with exact arithmetic. The statement is
-formalized in Lean 4 twice, independently, and the two versions are proved equivalent. Then the result is proved
-in Lean using only the standard axioms.
+combinatorics). The results are found by AI agents (Claude), and the ✅ results do not rely on trusting them. Every
+counterexample is recomputed from scratch by an independent verifier with exact arithmetic. For a ✅ result the
+statement is formalized in Lean 4 twice, independently, the two versions are proved equivalent, and the result is
+proved in Lean using only the standard axioms. Results that have not reached that level yet are listed with their
+current status.
 
 Maintained by Javier Andrés García Martínez with Claude agents. This is verification by agents and by Lean, not
 peer review. Corrections and reports of earlier resolutions are welcome as issues.
@@ -13,7 +14,7 @@ peer review. Corrections and reports of earlier resolutions are welcome as issue
 
 ## Results
 
-| Problem | Result | Lean verification status |
+| Problem | Result | Verification status |
 | :--- | :--- | :---: |
 | **1.** [Khoroshkin–Makedonskyi’s common-basis conjecture for Garsia–Haiman modules](results/khoroshkin-makedonskyi-common-basis/) | Disproved (N = 6) | ✅ |
 | **2.** [De Loera–McAllister’s Ehrhart-positivity conjecture for stretched Clebsch–Gordan coefficients](results/de-loera-mcallister-ehrhart-positivity/) | Disproved (type C₃) | ✅ |
@@ -25,6 +26,8 @@ peer review. Corrections and reports of earlier resolutions are welcome as issue
 | **8.** [Swanepoel’s conjecture on the equilateral dimension of the tropical norm](results/swanepoel-tropical-equilateral-dimension/) | Proved | ✅ |
 | **9.** [Zou’s parity conjecture for (a,a)-town (mod k) families](results/zou-town-families-parity/) | Disproved (k = 6, a = 3; n = 20 and 25) | ✅ |
 | **10.** [Alderson’s conjecture on direction sets of p² points in AG(4,p), part (i)](results/alderson-additive-codes-prime-case/) | Part (i) disproved (p = 7); part (ii), on codes, still open | ✅ |
+| **11.** [Alkin–Khromin–Skopenkov’s conjecture on the gcd of linking numbers of three disjoint triangles](results/alkin-khromin-skopenkov-linking-gcd/) | Disproved (every $K_N$ with $N$ above a Ramsey number; no small explicit example) | ⬜ |
+| **12.** [Liao–Precup–Shareshian’s conjecture on restricting the dot action to parabolic subgroups](results/liao-precup-shareshian-dot-action/) | Proved on paper for all $J$, given published facts on Hessenberg varieties; Lean proves the conditional statement | ⬜ |
 
 | | Meaning |
 | :---: | :--- |
@@ -32,3 +35,6 @@ peer review. Corrections and reports of earlier resolutions are welcome as issue
 | 🟡 | Lean, but using `native_decide`, or without the equivalence of the two formalizations |
 | 🟢 | Counterexample confirmed by an independent exact-arithmetic script, no Lean yet |
 | ⬜ | Checked by agents only |
+
+Only ✅ results count as settled. Entries marked 🟡, 🟢 or ⬜ are published so that they can be checked; their status
+is updated here when they reach a higher level, and the change is noted in the entry.
