@@ -46,6 +46,13 @@ For $Y\in\cS$ and $x\notin Y$ let
 (we read ``$F\in$'' for the ``$F\subseteq$'' in the definition), let $\cG_{s,k}$ be the set of these families and
 $M=\max\{|\cG|:\cG\in\cG_{s,k}\}$; by Lemma~\ref{lem:M} the set is non-empty when $n\ge(k+1)s$.
 
+For integers $s\ge1$ and $k\ge4$ define the threshold
+\[
+N_0(s,k)=2+(k-2)\Bigl(k^3+\frac{k(k-1)}2+2k(k-1)(s-1)\Bigr).
+\]
+It satisfies $\max\{6,\,(k+1)s,\,2sk-2s+2\}\le N_0(s,k)\le k^3(k+2s)$ (Lemma~\ref{lem:num}); for example
+$N_0(2,4)=190$ and $N_0(3,4)=238$.
+
 \begin{theorem}\label{thm:main}
 Let $s\ge1$, $k\ge4$ and $n\ge N_0(s,k)$. Every non-star intersecting family $\cF\subseteq\cS$ satisfies
 $|\cF|\le M$. If $|\cF|=M$, then $\cF=\cF_{s,k}(x,Y)$ for some $x$ and $Y$.
@@ -135,7 +142,7 @@ If $s\ge1$, $k\ge4$ and $n\ge N_0(s,k)$, then
 \begin{equation}\label{eq:I}
 1+k\bigl(B_2-4(s-1)B_3-n(s-1)B_4\bigr)-\tbinom k2B_3\ >\ (k-1)B_2+k^3B_3 ,
 \end{equation}
-and $N_0(s,k)\ge\max\{6,(k+1)s,2sk-2s+2\}$.
+and $\max\{6,(k+1)s,2sk-2s+2\}\le N_0(s,k)\le k^3(k+2s)$.
 \end{lemma}
 \begin{proof}
 Let $C=k^3+\frac{k(k-1)}2+2k(k-1)(s-1)$, so $N_0=2+(k-2)C$. From $B_2=\frac{n-2}{k-2}B_3$ we get $B_2\ge CB_3$, and
@@ -145,7 +152,9 @@ the right side of \eqref{eq:I} is at least
 1+\Bigl(C-k^3-\tfrac{k(k-1)}2-4k(s-1)-2k(k-3)(s-1)\Bigr)B_3=1>0,
 \]
 because $4k(s-1)+2k(k-3)(s-1)=2k(k-1)(s-1)$. For the bounds on $N_0$: $N_0-2\ge(k-2)k^3+2(k-2)k(k-1)(s-1)\ge
-2(k-1)+2(k-1)(s-1)$, so $N_0\ge 2sk-2s+2\ge(k+1)s$, and $N_0\ge2+2\cdot64>6$.
+2(k-1)+2(k-1)(s-1)$, so $N_0\ge 2sk-2s+2\ge(k+1)s$, and $N_0\ge2+2\cdot64>6$. For the upper bound,
+$(k-2)k^3=k^4-2k^3$, $(k-2)\frac{k(k-1)}2<\frac{k^3}2$ and $2(k-2)k(k-1)(s-1)\le2k^3(s-1)$, so
+$N_0<k^4-2k^3+\frac{k^3}2+2k^3s-2k^3+2\le k^4+2sk^3$.
 \end{proof}
 
 \begin{lemma}\label{lem:pairs}
