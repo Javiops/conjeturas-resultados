@@ -14,7 +14,8 @@ is a fairly standard adaptation of Frankl's covering method; it is a correct and
 The uniqueness statement in the written proof ("a family of maximum size is one of the
 $\mathcal F_{s,k}(x,Y)$") is not formalized, and the Lean proof uses a larger explicit threshold than $N_0$.
 
-- [Written proof](prueba.md)
+- [Note in English (PDF)](note/stable-hilton-milner.pdf), with its [LaTeX source](note/stable-hilton-milner.tex)
+- [Written proof](prueba.md) (in Spanish, more detailed)
 - Lean 4 + Mathlib: [statement](../../lean/Conjeturas/Arxiv26071291202/Enunciado.lean),
   [second, independent formalization](../../lean/Conjeturas/Arxiv26071291202/EnunciadoB.lean),
   [proof that both are equivalent](../../lean/Conjeturas/Arxiv26071291202/Equivalencia.lean),
