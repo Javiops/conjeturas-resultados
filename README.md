@@ -24,6 +24,7 @@ peer review. Corrections and reports of earlier resolutions are welcome as issue
 | **7.** [Chen–Parker–Zerbib’s Hilton–Milner conjecture for s-stable families](results/chen-parker-zerbib-stable-hilton-milner/) | Proved for n sufficiently large | ✅ |
 | **8.** [Swanepoel’s conjecture on the equilateral dimension of the tropical norm](results/swanepoel-tropical-equilateral-dimension/) | Proved | ✅ |
 | **9.** [Zou’s parity conjecture for (a,a)-town (mod k) families](results/zou-town-families-parity/) | Disproved (k = 6, a = 3; n = 20 and 25) | ✅ |
+| **10.** [Alderson’s conjecture on direction sets of p² points in AG(4,p), part (i)](results/alderson-additive-codes-prime-case/) | Part (i) disproved (p = 7); part (ii), on codes, still open | ✅ |
 
 | | Meaning |
 | :---: | :--- |

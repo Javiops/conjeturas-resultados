@@ -1,0 +1,74 @@
+Fichero analizado: C:\Users\Javier\conjeturas\casos\arxiv-2607-22297-01\verificacion\contraejemplo.json
+
+------------------------------------------------------------------------------
+1. Hipótesis de la Conjetura (i): p primo, T ⊆ AG(4,p), |T| = p^2
+------------------------------------------------------------------------------
+p = 7: primo (sympy.isprime y división por tentativa coinciden).
+T ⊆ GF(7)^4 = AG(4,7): 49 vectores con coordenadas enteras en {0..6}, todos distintos; |T| = 49 = p^2.
+
+------------------------------------------------------------------------------
+2. Coherencia de la lista T con la fórmula de la descripción
+------------------------------------------------------------------------------
+La lista T coincide exactamente con {(x, y, x+4y^2, 3x^5+y^3) : x,y ∈ GF(7)}
+(fórmula evaluada con enteros mod 7 y, por separado, con sympy GF(7)).
+
+------------------------------------------------------------------------------
+3. Puntos de PG(3,p) y direcciones determinadas D(T) (dos métodos)
+------------------------------------------------------------------------------
+PG(3,7): 400 puntos; los 2400 vectores no nulos se reparten en clases de 6 (normalización por inverso = clases por múltiplos escalares).
+Método A (normalizar t - t' para los 2352 pares ordenados) y método B (buscar t + c·d ∈ T) coinciden.
+|D(T)| = 258 direcciones determinadas;  |B| = |PG(3,7) \ D(T)| = 142.
+
+------------------------------------------------------------------------------
+4. Rectas de PG(3,p) (dos construcciones independientes)
+------------------------------------------------------------------------------
+2850 rectas = (p^2+1)(p^2+p+1) = [4 sobre 2]_p, obtenidas por pares de puntos y por matrices RREF 2x4 (mismo conjunto).
+Cada recta tiene 8 puntos, cada punto está en 57 rectas y cada par de puntos distintos en exactamente una.
+
+------------------------------------------------------------------------------
+5. ¿Hay alguna recta ℓ de PG(3,p) con ℓ ⊆ D(T)? (tres métodos)
+------------------------------------------------------------------------------
+Método 1 (conjuntos de puntos proyectivos):           rectas ⊆ D(T) = 0
+Método 2 (vectores de cada subespacio RREF vs. dif.): rectas ⊆ D(T) = 0
+Método 3 (estructural): T es el grafo de F(x,y) = (x+4y^2, 3x^5+y^3); como la proyección a (x1,x2) es biyectiva,
+  l_inf = {[0:0:c:d]} ⊆ B, luego las 449 rectas que cortan a l_inf no están en D(T);
+  las otras 2401 rectas son l_M = {[v : Mv]}, M ∈ GF(7)^(2x2), y l_M ⊆ D(T) sii G = F - M colisiona
+  sobre alguna recta afín paralela a v para TODA dirección v ∈ PG(1,7).
+  rectas l_M ⊆ D(T) = 0  (coincide recta a recta y dirección a dirección con los métodos 1 y 2)
+  Primera dirección v con F - M inyectiva en todas sus paralelas: {(0, 1): 49, (1, 0): 2107, (1, 1): 84, (1, 2): 56, (1, 3): 21, (1, 4): 42, (1, 5): 21, (1, 6): 21}
+  Nº de direcciones 'testigo' por matriz M: {1: 448, 2: 490, 3: 861, 4: 469, 5: 126, 7: 7}
+Formulación equivalente: rectas disjuntas de B = 0; min_ℓ |ℓ ∩ B| = 1.
+Distribución de |ℓ ∩ B| sobre las 2850 rectas: {1: 532, 2: 561, 3: 1008, 4: 490, 5: 175, 6: 21, 7: 49, 8: 14}
+
+------------------------------------------------------------------------------
+6. Controles del propio verificador (debe detectar rectas cuando las hay)
+------------------------------------------------------------------------------
+Plano afín {(x,y,0,0)}: |D| = 8, rectas ⊆ D = 1 (esperado 1). OK
+Grafo lineal {(u, Au)}: |D| = 8, rectas ⊆ D = 1 (esperado 1). OK
+Grafo de una F aleatoria (semilla fija): rectas ⊆ D = 1683 (informativo).
+p = 2, los C(16,4) = 1820 conjuntos de 4 puntos: mínimo de rectas ⊆ D = 1 (≥ 1). OK
+p = 3, 1500 conjuntos aleatorios de 9 puntos y 1500 grafos aleatorios: mínimo de rectas ⊆ D = 5 (≥ 1). OK
+
+------------------------------------------------------------------------------
+7. Información adicional (no decide el veredicto)
+------------------------------------------------------------------------------
+Planos de PG(3,7) contenidos en B: 0  (B no es un bloqueante 'trivial' que contenga un plano)
+Rectas contenidas en B: 14: [[(0, 0, 0, 1), (1, 0, 4, 0), (1, 0, 4, 1), (1, 0, 4, 2), (1, 0, 4, 3), (1, 0, 4, 4), (1, 0, 4, 5), (1, 0, 4, 6)], [(0, 0, 1, 4), (1, 0, 0, 3), (1, 0, 1, 0), (1, 0, 2, 4), (1, 0, 3, 1), (1, 0, 4, 5), (1, 0, 5, 2), (1, 0, 6, 6)], [(0, 0, 0, 1), (0, 0, 1, 0), (0, 0, 1, 1), (0, 0, 1, 2), (0, 0, 1, 3), (0, 0, 1, 4), (0, 0, 1, 5), (0, 0, 1, 6)]]
+Lista 'B_no_determinadas' del JSON: 142 entradas, representantes canónicos: True, coincide con B recalculado: True
+  JSON num_puntos_T = 49; recalculado = 49 -> coincide
+  JSON num_direcciones_PG3 = 400; recalculado = 400 -> coincide
+  JSON num_direcciones_determinadas = 258; recalculado = 258 -> coincide
+  JSON num_direcciones_no_determinadas = 142; recalculado = 142 -> coincide
+  JSON num_rectas_PG3 = 2850; recalculado = 2850 -> coincide
+  JSON num_rectas_contenidas_en_D(T) = 0; recalculado = 0 -> coincide
+
+------------------------------------------------------------------------------
+8. Decisión (comparación entera exacta)
+------------------------------------------------------------------------------
+Rectas de PG(3,7) contenidas en D(T): método 1 = 0, método 2 = 0, método 3 = 0.
+Ninguna de las 2850 rectas de PG(3,7) está contenida en D(T): T es un conjunto de p^2 = 49 puntos de AG(4,7)
+que NO determina todos los puntos de ninguna recta. Contraejemplo a la Conjetura (i).
+Nota: esto refuta (i) (y por tanto el enunciado conjunto conj:m2), pero NO refuta (ii):
+(ii) se presentaba como consecuencia de (i), y la falsedad de (i) no implica la de (ii).
+
+VEREDICTO: CONFIRMADO

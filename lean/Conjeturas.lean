@@ -35,3 +35,7 @@ import Conjeturas.Arxiv26060361303.Enunciado
 import Conjeturas.Arxiv26060361303.EnunciadoB
 import Conjeturas.Arxiv26060361303.Equivalencia
 import Conjeturas.Arxiv26060361303.Resultado
+import Conjeturas.Arxiv26072229701.Enunciado
+import Conjeturas.Arxiv26072229701.EnunciadoB
+import Conjeturas.Arxiv26072229701.Equivalencia
+import Conjeturas.Arxiv26072229701.Resultado
