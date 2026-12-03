@@ -1,0 +1,109 @@
+=== Self-tests ===
+  paper figure, end of round 1: (-1, -1, 2, -1, -1, -1, -1) OK
+  paper figure, end of round 2: (-1, -1, 1, -1, -1, -1, 2) OK
+  paper figure, end of round 3: (2, 2, 0, 1, -1, -1, 1) OK
+  paper figure, end of round 4: (1, 1, 0, 0, 2, 2, 0) OK
+  paper figure: complete after round 4: True
+  P_1 unit weights: cover=1 direct=1 expected=1 OK
+  P_2 unit weights: cover=2 direct=2 expected=2 OK
+  P_3 unit weights: cover=2 direct=2 expected=2 OK
+  P_4 unit weights: cover=2 direct=2 expected=2 OK
+  P_5 unit weights: cover=3 direct=3 expected=3 OK
+  P_6 unit weights: cover=3 direct=3 expected=3 OK
+  P_7 unit weights: cover=3 direct=3 expected=3 OK
+  P_8 unit weights: cover=3 direct=3 expected=3 OK
+  P_9 unit weights: cover=3 direct=3 expected=3 OK
+  P_10 unit weights: cover=4 direct=4 expected=4 OK
+  P_11 unit weights: cover=4 direct=4 expected=4 OK
+  P_12 unit weights: cover=4 direct=4 expected=4 OK
+  weighted star n=5: cover=4 direct=4 expected=4 OK
+  weighted star n=6: cover=5 direct=5 expected=5 OK
+  weighted star n=7: cover=6 direct=6 expected=6 OK
+  weighted star n=8: cover=7 direct=7 expected=7 OK
+  random small trees: 180 (tree, reading) cases compared, brute force = cover = direct: all OK
+  self-tests passed (0.6 s)
+
+K_1 (w=1) under R3: completion round 2, conjectured bound ceil(sqrt(1*1)) = 1
+
+==============================================================================
+=== T1: n=20, all weights 5, tree=True, degrees=[4, 4, 3, 2, 1, 2, 1, 2, 1, 2, 1, 3, 2, 1, 2, 1, 2, 1, 2, 1]
+    n*w_max = 100, conjectured bound ceil(sqrt(n*w_max)) = 10
+
+--- R1 (literal Def. 2.1: transmit at t+w(v), complete = all ACTIVE)
+(b1) direct simulator search, every legal schedule of 10 rounds: NONE completes  [nodes=76920, cut=72681, 7.2 s]
+(b2) exact cover search, B=10: no cover
+(b3) max |N[S]| over 5-sets S = 14 (need >= 15 for completion in 10 rounds)
+(c)  cover for B=11: x_i = [0, 2, 3, 5, 7, 9, 13, 15, None, None, None]
+     schedule (None = no source): [0, 2, 3, 5, 7, 9, 13, 15, None, None, None]
+     replay by the simulator ('.' inactive, digit = remaining resistance, B = burned):
+  round  1  source=0    active= 1 burned= 0  [5 . . . . . . . . . . . . . . . . . . .]
+  round  2  source=2    active= 2 burned= 0  [4 . 5 . . . . . . . . . . . . . . . . .]
+  round  3  source=3    active= 3 burned= 0  [3 . 4 5 . . . . . . . . . . . . . . . .]
+  round  4  source=5    active= 4 burned= 0  [2 . 3 4 . 5 . . . . . . . . . . . . . .]
+  round  5  source=7    active= 5 burned= 0  [1 . 2 3 . 4 . 5 . . . . . . . . . . . .]
+  round  6  source=9    active=10 burned= 1  [B 5 1 2 . 3 . 4 . 5 . 5 . . . . 5 . 5 .]
+  round  7  source=13   active=11 burned= 2  [B 4 B 1 . 2 . 3 . 4 . 4 . 5 . . 4 . 4 .]
+  round  8  source=15   active=13 burned= 3  [B 3 B B 5 1 . 2 . 3 . 3 . 4 . 5 3 . 3 .]
+  round  9  source=-    active=14 burned= 4  [B 2 B B 4 B 5 1 . 2 . 2 . 3 . 4 2 . 2 .]
+  round 10  source=-    active=15 burned= 5  [B 1 B B 3 B 4 B 5 1 . 1 . 2 . 3 1 . 1 .]
+  round 11  source=-    active=20 burned=10  [B B B B 2 B 3 B 4 B 5 B 5 1 5 2 B 5 B 5]
+     completion round = 11
+     direct search for B=11 also finds: [0, 1, 2, 3, 4, 5, 6, 8, 10, 13, 15] -> replay completion round 11
+     mandatory-source version [0, 2, 3, 5, 7, 9, 13, 15, 6, 8, 10] -> completion round 11
+R1 RESULT T1: b_w = 11, bound = 10 -> COUNTEREXAMPLE
+
+--- R2 (off-by-one: transmit at t+w(v)-1, complete = all ACTIVE)
+     smallest B with a cover: 9; schedule [0, 2, 3, 5, 7, 10, 13, 15, None] replayed -> completion round 9
+     direct search for B=8: NONE completes  [nodes=302, 0.0 s]
+R2 RESULT T1: value = 9, bound = 10 -> within bound
+
+--- R3 (transmit at t+w(v), complete = all BURNED)
+     smallest B with a cover: 16; schedule [0, 2, 3, 5, 7, 9, 13, 15, None, None, None, None, None, None, None, None] replayed -> completion round 16
+     direct search for B=15: NONE completes  [nodes=76920, 10.9 s]
+R3 RESULT T1: value = 16, bound = 10 -> exceeds bound
+
+==============================================================================
+=== T2: n=20, all weights 5, tree=True, degrees=[5, 3, 2, 1, 2, 1, 3, 2, 1, 2, 1, 3, 2, 1, 2, 1, 2, 1, 2, 1]
+    n*w_max = 100, conjectured bound ceil(sqrt(n*w_max)) = 10
+
+--- R1 (literal Def. 2.1: transmit at t+w(v), complete = all ACTIVE)
+(b1) direct simulator search, every legal schedule of 10 rounds: NONE completes  [nodes=72460, cut=68476, 6.0 s]
+(b2) exact cover search, B=10: no cover
+(b3) max |N[S]| over 5-sets S = 14 (need >= 15 for completion in 10 rounds)
+(c)  cover for B=11: x_i = [0, 2, 4, 7, 9, 12, 15, None, None, None, None]
+     schedule (None = no source): [0, 2, 4, 7, 9, 12, 15, None, None, None, None]
+     replay by the simulator ('.' inactive, digit = remaining resistance, B = burned):
+  round  1  source=0    active= 1 burned= 0  [5 . . . . . . . . . . . . . . . . . . .]
+  round  2  source=2    active= 2 burned= 0  [4 . 5 . . . . . . . . . . . . . . . . .]
+  round  3  source=4    active= 3 burned= 0  [3 . 4 . 5 . . . . . . . . . . . . . . .]
+  round  4  source=7    active= 4 burned= 0  [2 . 3 . 4 . . 5 . . . . . . . . . . . .]
+  round  5  source=9    active= 5 burned= 0  [1 . 2 . 3 . . 4 . 5 . . . . . . . . . .]
+  round  6  source=12   active=11 burned= 1  [B 5 1 . 2 . 5 3 . 4 . 5 5 . . . 5 . 5 .]
+  round  7  source=15   active=13 burned= 2  [B 4 B 5 1 . 4 2 . 3 . 4 4 . . 5 4 . 4 .]
+  round  8  source=-    active=14 burned= 3  [B 3 B 4 B 5 3 1 . 2 . 3 3 . . 4 3 . 3 .]
+  round  9  source=-    active=15 burned= 4  [B 2 B 3 B 4 2 B 5 1 . 2 2 . . 3 2 . 2 .]
+  round 10  source=-    active=16 burned= 5  [B 1 B 2 B 3 1 B 4 B 5 1 1 . . 2 1 . 1 .]
+  round 11  source=-    active=20 burned=11  [B B B 1 B 2 B B 3 B 4 B B 5 5 1 B 5 B 5]
+     completion round = 11
+     direct search for B=11 also finds: [0, 1, 2, 3, 4, 5, 7, 8, 10, 13, 15] -> replay completion round 11
+     mandatory-source version [0, 2, 4, 7, 9, 12, 15, 5, 8, 10, 13] -> completion round 11
+R1 RESULT T2: b_w = 11, bound = 10 -> COUNTEREXAMPLE
+
+--- R2 (off-by-one: transmit at t+w(v)-1, complete = all ACTIVE)
+     smallest B with a cover: 9; schedule [0, 2, 4, 7, 9, 13, 15, None, None] replayed -> completion round 9
+     direct search for B=8: NONE completes  [nodes=953, 0.1 s]
+R2 RESULT T2: value = 9, bound = 10 -> within bound
+
+--- R3 (transmit at t+w(v), complete = all BURNED)
+     smallest B with a cover: 16; schedule [0, 2, 4, 7, 9, 12, 15, None, None, None, None, None, None, None, None, None] replayed -> completion round 16
+     direct search for B=15: NONE completes  [nodes=72460, 10.6 s]
+R3 RESULT T2: value = 16, bound = 10 -> exceeds bound
+
+==============================================================================
+SUMMARY
+  T1 R1: value 11 vs bound 10 -> exceeds
+  T1 R2: value 9 vs bound 10 -> does not exceed
+  T1 R3: value 16 vs bound 10 -> exceeds
+  T2 R1: value 11 vs bound 10 -> exceeds
+  T2 R2: value 9 vs bound 10 -> does not exceed
+  T2 R3: value 16 vs bound 10 -> exceeds

@@ -28,6 +28,7 @@ peer review. Corrections and reports of earlier resolutions are welcome as issue
 | **10.** [Alderson’s conjecture on direction sets of p² points in AG(4,p), part (i)](results/alderson-additive-codes-prime-case/) | Part (i) disproved (p = 7); part (ii), on codes, still open | ✅ |
 | **11.** [Alkin–Khromin–Skopenkov’s conjecture on the gcd of linking numbers of three disjoint triangles](results/alkin-khromin-skopenkov-linking-gcd/) | Disproved (every $K_N$ with $N$ above a Ramsey number; no small explicit example) | ⬜ |
 | **12.** [Liao–Precup–Shareshian’s conjecture on restricting the dot action to parabolic subgroups](results/liao-precup-shareshian-dot-action/) | Proved on paper for all $J$, given published facts on Hessenberg varieties; Lean proves the conditional statement | ⬜ |
+| **13.** [Abdoli Masinan–Ataiy–Mehrabiun–Rahmani’s conjecture on vertex-weighted graph burning](results/abdoli-masinan-et-al-weighted-burning/) | Disproved (a tree with 20 vertices, all weights 5: $b_w=11>10$) | ✅ |
 
 | | Meaning |
 | :---: | :--- |

@@ -1,0 +1,240 @@
+{
+ "trees": [
+  {
+   "name": "hubs_star",
+   "n": 20,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     9,
+     17
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     11,
+     19
+    ]
+   ],
+   "weights": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "schedule_11_rounds": {
+    "1": 0,
+    "2": 14,
+    "3": 15,
+    "4": 16,
+    "5": 17,
+    "6": 18,
+    "7": 19
+   }
+  },
+  {
+   "name": "hubs_path",
+   "n": 20,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     9,
+     17
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     11,
+     19
+    ]
+   ],
+   "weights": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "schedule_11_rounds": {
+    "1": 1,
+    "2": 10,
+    "3": 11,
+    "4": 12,
+    "5": 13,
+    "6": 16,
+    "7": 17
+   }
+  }
+ ],
+ "description": "Counterexamples to Conjecture conj:1 of arXiv:2612.02839 (b_w(G) <= ceil(sqrt(n*w_max))). Vertices 0-3 are hubs (hub edges as listed first), hub i has two pendant paths i-(4+2i)-(12+2i) and i-(5+2i)-(13+2i). All weights 5. n=20, w_max=5, n*w_max=100, conjectured bound 10, actual b_w=11. These are the only counterexamples among all trees with n<=22 (and any uniform weight W<n); hence, by the paper's reduction, the only counterexamples (up to spanning trees and raising weights) among connected graphs with n<=22.",
+ "values": {
+  "n": 20,
+  "w_max": 5,
+  "conjectured_bound": 10,
+  "b_w": 11
+ },
+ "hand_proof": "All weights 5, so d_w = 5*d and, by the cover lemma, b_w<=10 iff T is covered by 5 closed neighbourhoods N[x] (rounds 1-5, radius floor((10-i)/5)=1) and 5 single vertices (rounds 6-10, radius 0). The 8 leaves are pairwise at distance >= 4, so each of the 10 pieces contains at most one leaf; give each leaf its own piece: x neighbourhoods and 8-x singletons (8-x<=5). 2 pieces remain free: 5-x neighbourhoods and x-3 singletons. A leaf l given a singleton has a parent p whose only neighbours are l and its hub; a piece containing p is N[l], N[p], N[hub] or {p}. N[l], N[p] contain l, so they are not assigned to another leaf; N[hub] and {p} contain no leaf. Hence these 8-x parents are covered by free pieces only. A free N[.] contains at most 2 parents (N[hub] has the hub's two parents; other N[.] have one), a free singleton 1. Capacity 2(5-x)+(x-3)=7-x < 8-x. So no cover with 10 rounds; the stored 11-round schedule shows b_w=11.",
+ "infinite_family": "Any tree on h hubs, each hub with two pendant paths of length 2 (n=5h), all weights W. The same count with B=2W (W closed nbhds + W points) fails whenever 3W<4h; the bound ceil(sqrt(nW)) equals 2W when 5h<=4W. So every pair (h,W) with 5h/4 <= W < 4h/3 is a counterexample, e.g. h=4j, W=5j, n=20j, bound 10j, b_w>10j for every j>=1. Checked by the exact solver: (n,W)=(20,5),(35,9),(40,10),(40,11),(50,13),(55,14),(55,15),(60,15),(60,16),(60,17) fail for hub-path and hub-star trees.",
+ "minimality": "Exhaustive (exact solver, gentreeg): all trees with n<=23 and all W in 1..n-1; the only failures are these two trees with W=5. With the paper's reduction (spanning tree + raise weights to w_max, both can only increase b_w), the conjecture holds for every connected graph with n<=19 and every weighting, and for n in {21,22,23}."
+}
