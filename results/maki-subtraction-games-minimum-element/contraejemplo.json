@@ -1,0 +1,15 @@
+{
+  "conjecture": "arXiv:2612.03786 Conjecture 4.2: if S is minimum in S(W) then (S - M) ∩ W = {0}, M = (W - W)^c",
+  "setting": "X = N_0 (n = 1), differences taken inside X",
+  "S": [2, 3],
+  "W": "P(S) = 5N_0 + {0,1} = {0,1,5,6,10,11,...}",
+  "W_minus_W": "5N_0 + {0,1,4}",
+  "M": "5N_0 + {2,3}",
+  "minimum_proof": "Let P(S1) = W. Position 2 is not in W, so 2 - s1 is in W = {0,1,...} for some s1 in S1: s1 = 2 or s1 = 1; s1 = 1 is impossible because 1 -> 0 would be a P-to-P move. Position 4 is not in W, so 4 - s1 in {0,1}: s1 = 4 or 3; s1 = 4 is impossible because 5 -> 1 would be a P-to-P move. Hence {2,3} is a subset of S1, and P({2,3}) = W, so {2,3} is the minimum of S(W).",
+  "violation": {"s": 3, "m": 2, "s_minus_m": 1, "m_in_M": true, "s_minus_m_in_W": true},
+  "S_minus_M": [0, 1],
+  "S_minus_M_cap_W": [0, 1],
+  "remark": "W = 5N_0+{0,1} is exactly the paper's Example after Theorem 4.3, where the paper concludes (assuming the conjecture) that S(W) has no minimum. S(W) does have the minimum {2,3}, and W minus 0 is not reflexive ((W minus 0)^* = {2,4}, P({2,4}) = 6N_0+{0,1}). So Theorem 4.3 and Corollaries 4.4, 4.5 (all conditional on the conjecture) fail too.",
+  "second_example": {"S": [2, 4], "W": "6N_0 + {0,1}", "M": "6N_0 + {2,3,4}", "violation": "4 - 3 = 1 in W", "forcing_positions": {"2": 2, "4": 5}},
+  "search_stats": "Among all nonempty S subset of [1,12] (4095 sets): 319 are minimum in S(P(S)); 237 of these violate (S - M) ∩ W = {0} (stats.py, search.py)."
+}

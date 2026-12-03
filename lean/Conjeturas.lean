@@ -50,3 +50,8 @@ import Conjeturas.Arxiv26120283901.EnunciadoB
 import Conjeturas.Arxiv26120283901.ComprobacionesB
 import Conjeturas.Arxiv26120283901.Equivalencia
 import Conjeturas.Arxiv26120283901.Resultado
+import Conjeturas.Arxiv26120378601.Enunciado
+import Conjeturas.Arxiv26120378601.EnunciadoB
+import Conjeturas.Arxiv26120378601.ComprobacionesB
+import Conjeturas.Arxiv26120378601.Equivalencia
+import Conjeturas.Arxiv26120378601.Resultado
