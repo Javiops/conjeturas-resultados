@@ -67,3 +67,7 @@ import Conjeturas.Arxiv26011261302.Enunciado
 import Conjeturas.Arxiv26011261302.EnunciadoB
 import Conjeturas.Arxiv26011261302.Equivalencia
 import Conjeturas.Arxiv26011261302.Resultado
+import Conjeturas.Arxiv25121657205.Enunciado
+import Conjeturas.Arxiv25121657205.EnunciadoB
+import Conjeturas.Arxiv25121657205.Equivalencia
+import Conjeturas.Arxiv25121657205.Resultado

@@ -1,0 +1,10 @@
+﻿2-connected graphs (n=3..6, up to iso): 70; (G,ij) pairs: 639; summands q_s checked: 728; max k: 3; failures: 0
+literal reading (q_s with center (n-1)/2) holds for 0/728 summands
+Ex6.2 edge 13: lhs=[0, 2, 2, 2] rhs=[0, 2, 2, 2] heights/A_s/hGamma_s=[(1, [1, 1, 1], [1, 1, 1])]
+Ex6.2 edge 12: lhs=[0, 2, 8, 2] rhs=[0, 2, 8, 2] heights/A_s/hGamma_s=[(1, [1, 4, 1], [1, 4, 1])]
+Ex6.2 edge 34: lhs=[0, 2, 8, 2] rhs=[0, 2, 8, 2] heights/A_s/hGamma_s=[(2, [1, 1], [1, 1]), (1, [0, 2], [1, 3])]
+Ex6.3 edge 12: lhs=[0, 2, 24, 76, 76, 24, 2] rhs=[0, 2, 24, 76, 76, 24, 2]
+Ex6.3 (h_s, h_Gamma_s, A_s) computed: [(3, [1, 2, 2, 1], [1, 2, 2, 1]), (2, [1, 7, 10, 6], [0, 5, 8, 5]), (1, [1, 11, 30, 26, 4], [0, 4, 20, 20, 4])]
+Ex6.3 Table 1 of paper:            [(3, [1, 2, 2, 1], [1, 2, 2, 1]), (2, [1, 7, 10, 6], [0, 5, 8, 5]), (1, [1, 11, 30, 26, 4], [0, 4, 20, 20, 4])]
+paper examples reproduced: True
+VEREDICTO: CONFIRMADO

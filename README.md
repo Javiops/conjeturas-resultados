@@ -33,6 +33,7 @@ peer review. Corrections and reports of earlier resolutions are welcome as issue
 | **15.** [Koizumi–Liu’s conjecture on the magnitude of real hyperplane arrangements, part (2)](results/koizumi-liu-magnitude-arrangements/) | Part (2) disproved (r = 4; also for an irreducible arrangement); part (3) was already disproved by Koizumi | ✅ |
 | **16.** [Zhu’s orbit-harmonics containment conjecture, a strengthening of Foulkes’ conjecture](results/zhu-orbit-harmonics-containment/) | Disproved (a = 5, b = 3); Foulkes’ conjecture itself is not affected | ✅ |
 | **17.** [Lindzey’s conjecture on extremal p-singular families of GL_n(q)](results/lindzey-p-singular-families-gl/) | Characterization as written is false (minor, GL₂(𝔽₃)); the conjectured maximum size is still open | ✅ |
+| **18.** [Codenotti–Riccardi–Venturello’s conjecture on the change of h* of a symmetric edge polytope when an edge is removed](results/codenotti-riccardi-venturello-sep-difference/) | Proved (the formula, and each summand palindromic with nonnegative coefficients) | ✅ |
 
 | | Meaning |
 | :---: | :--- |
