@@ -1,0 +1,6 @@
+reducible: n=5, rank=4, chambers=28, distance profiles=2
+  Mag = 4*(7*q**2 - 10*q + 7)/((q + 1)**3*(q**4 + 1))
+  not vertex-transitive: True;  Phi_5 divides Q: False
+irreducible: n=6, rank=4, chambers=42, distance profiles=4
+  Mag = 2*(21*q**6 + 32*q**5 + 19*q**4 + 19*q**2 + 32*q + 21)/((q + 1)**4*(q**4 + 1)*(q**2 + q + 1)**2)
+  not vertex-transitive: True;  Phi_6 divides Q: False

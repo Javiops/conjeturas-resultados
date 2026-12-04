@@ -1,0 +1,137 @@
+==============================================================================
+VERIFICACIÓN INDEPENDIENTE: contraejemplo a gr I(Pi_{(b^a)}) ⊆ gr I(Pi_{(a^b)})
+(arXiv:2602.12623, Conj. 'contain');  aritmética entera exacta en todo el proceso
+==============================================================================
+
+------------------------------------------------------------------------------
+0. Lectura del objeto e hipótesis de la conjetura   [t = 0.0 s]
+------------------------------------------------------------------------------
+  [OK]    a = 5, b = 3 son enteros positivos
+  [OK]    hipótesis a >= b  (5 >= 3)
+  [OK]    n = ab  (15 = 5*3)
+  [OK]    el caso (a,b) = (5,3) no es de los ya demostrados o triviales (b=2, b=1, a=b)
+  X = Pi_(b^a) = Pi_(3^5): particiones de [15] en 5 bloques de tamaño 3
+  Y = Pi_(a^b) = Pi_(5^3): particiones de [15] en 3 bloques de tamaño 5
+  La conjetura afirma gr I(X) ⊆ gr I(Y); se viola si existe h en gr I(X) \ gr I(Y).
+  [OK]    los 3 tipos de h tienen 11 bloques (rango 4 => monomios de grado 4)
+  [OK]    los 6 tipos de g tienen rango <= 3 (monomios de grado <= 3)
+  [OK]    los campos 'grado' del JSON coinciden con los rangos recalculados
+  [OK]    las 28 órbitas con peso son tipos de particiones en 3 bloques de tamaño 5
+
+------------------------------------------------------------------------------
+1. Los polinomios h y g (monomios x^sigma con bosque 'camino')   [t = 0.0 s]
+------------------------------------------------------------------------------
+  [OK]    (C1) h != 0 y homogéneo de grado 4: 450 monomios libres de cuadrados distintos
+  [OK]    (C1) g tiene grado <= 3 (710 monomios)
+  => la componente homogénea de grado máximo de f = h + g es exactamente h.
+     h: coef +2, bloques no triviales [(0, 2, 0), (2, 0, 0), (3, 0, 0)], 100 particiones sigma
+     h: coef +2, bloques no triviales [(1, 2, 0), (3, 0, 0)], 200 particiones sigma
+     h: coef +1, bloques no triviales [(1, 2, 0), (2, 0, 0), (2, 0, 0)], 150 particiones sigma
+     g: coef -1, bloques no triviales [(0, 2, 0)], 10 particiones sigma
+     g: coef +1, bloques no triviales [(0, 2, 0), (2, 0, 0)], 100 particiones sigma
+     g: coef +1, bloques no triviales [(1, 2, 0)], 50 particiones sigma
+     g: coef -2, bloques no triviales [(0, 2, 0), (3, 0, 0)], 100 particiones sigma
+     g: coef -1, bloques no triviales [(0, 2, 0), (2, 0, 0), (2, 0, 0)], 150 particiones sigma
+     g: coef -1, bloques no triviales [(1, 2, 0), (2, 0, 0)], 300 particiones sigma
+  [OK]    el bosque 'estrella' da otro polinomio h' (se comprueba abajo que toma los mismos valores)
+  [OK]    particiones de [15] de rango 0: 1 = S(15,15) (enumeración ciega)
+  [OK]    particiones de [15] de rango 1: 105 = S(15,14) (enumeración ciega)
+  [OK]    particiones de [15] de rango 2: 4550 = S(15,13) (enumeración ciega)
+  [OK]    particiones de [15] de rango 3: 106470 = S(15,12) (enumeración ciega)
+  [OK]    tipos de rango <= 3: 166 (enumeración de multiconjuntos = clasificación ciega)
+  [OK]    tamaño de cada tipo de rango <= 3: enumeración ciega = fórmula multinomial
+  [OK]    las sigma de g (enumeración por tipo) coinciden con la enumeración ciega
+
+------------------------------------------------------------------------------
+2. X = Pi_(3^5): h + g se anula en todo X  =>  h en gr I(X)   [t = 0.6 s]
+------------------------------------------------------------------------------
+  [OK]    |X| = 1401400 = 15!/(3!^5 5!) = 1401400
+  [OK]    cada punto es una partición en 5 bloques de tamaño 3; todas distintas
+  [OK]    (C2) (h+g)(z(pi)) = 0 en los 1401400 puntos de X (fuerza bruta, monomio a monomio)
+  [OK]    control: h sola NO se anula en X (valores entre 0 y 8)
+  [OK]    evaluación numpy = evaluación en Python puro en 150 puntos de X al azar
+  [OK]    H-órbitas de X: 49 (fuerza bruta = enumeración de tipos)
+  [OK]    tamaño de cada órbita de X: fuerza bruta = fórmula multinomial; suman |X|
+  [OK]    los representantes construidos tienen el tipo correcto
+  [OK]    h es constante en cada órbita de X y coincide con el conteo combinatorio N(T,P)
+  [OK]    g es constante en cada órbita de X y coincide con el conteo combinatorio N(T,P)
+  [OK]    (C2, segunda vía) h + g = 0 en las órbitas de X por conteo combinatorio
+  [OK]    (C2, tercera vía) Python puro en representantes; el bosque 'estrella' da los mismos valores
+
+------------------------------------------------------------------------------
+3. Y = Pi_(5^3): la medida mu anula el grado <= 3 y no anula h  =>  h fuera de gr I(Y)   [t = 6.7 s]
+------------------------------------------------------------------------------
+  [OK]    |Y| = 126126 = 15!/(5!^3 3!) = 126126
+  [OK]    cada punto es una partición en 3 bloques de tamaño 5; todas distintas
+  [OK]    H-órbitas de Y: 40 (fuerza bruta = enumeración de tipos)
+  [OK]    tamaño de cada órbita de Y: fuerza bruta = fórmula multinomial; suman |Y|
+  [OK]    mu no es nula: 28 órbitas con peso != 0 de 40
+  Medida en los puntos: mu(pi) = peso(O)/|O|; se usa M(pi) = |H| mu(pi) entero, |H| = 1728000
+  [OK]    ancla: cada variable x_ij vale 1 en exactamente C(13,3)*C(10,5)/2 = 36036 puntos de Y
+  [OK]    se han recorrido los 193026 monomios libres de cuadrados de grado <= 3 en 105 variables
+  [OK]    (C3) sum_pi M(pi) m(z(pi)) = 0 para los 193026 monomios, sobre los 126126 puntos de Y
+  [OK]    (C3, muestra) la suma con numpy sobre todos los puntos da 0 en 300 monomios al azar de grado <= 3
+  [OK]    h es constante en cada órbita de Y y coincide con el conteo combinatorio N(T,P)
+  [OK]    g es constante en cada órbita de Y y coincide con el conteo combinatorio N(T,P)
+  [OK]    h en representantes (Python puro, bosques 'camino' y 'estrella') = conteo combinatorio
+  [OK]    sum_(pi en O) h(pi) por órbita: bitsets = numpy = |O| * conteo combinatorio (40 órbitas)
+  [OK]    mu(h|_Y) por tres vías: sum_pi M(pi) h(pi) = -41472000 = |H| * (-24)
+  [OK]    control: mu NO anula el grado 4 (250 de los 450 monomios de h tienen suma != 0; bitsets = numpy en 50 de ellos)
+  [OK]    coherencia: mu(g|_Y) = 0 (g tiene grado <= 3), evaluando g en todos los puntos
+  [OK]    control: f = h + g NO se anula en Y
+  [OK]    (C4) mu(h|_Y) = sum_O peso(O) h(rep_O) = -24 != 0
+  (coincide con el campo 'valor' = -24 del JSON)
+
+------------------------------------------------------------------------------
+4. Nivel de órbitas: matriz N[T][O] y álgebra lineal exacta (sin usar g ni mu)   [t = 9.5 s]
+------------------------------------------------------------------------------
+  [OK]    N[T][O] para los 166 tipos de rango <= 3: fórmula = enumeración explícita (49 órbitas de X y 40 de Y)
+  [OK]    doble conteo |O| N[T][O] = |T| #(pi en O: tau <= pi) con los bitsets de Y (166 x 40)
+  [OK]    (C3, segunda vía) sum_O peso(O) N[T][O] = 0 para los 166 tipos T de rango <= 3
+  dim V_d(X)^H (d = 0..3) = [1, 4, 14, 33]   (de 49 órbitas)
+  dim V_d(Y)^H (d = 0..3) = [1, 4, 14, 31]   (de 40 órbitas)
+  [OK]    (método 2, X) h|_X pertenece a V_3(X)^H: rango exacto sobre Q, sin usar g
+  [OK]    (método 2, Y) h|_Y NO pertenece a V_3(Y)^H: rango exacto sobre Q, sin usar mu
+  [OK]    coherencia: g|_X y g|_Y sí están en V_3^H
+  (h|_Z es H-invariante; si fuera restricción de un polinomio p de grado <= 3 lo sería
+   también del promedio de p sobre H, que es combinación de las sumas de órbita F_T.)
+  Por grado d = 1, 2, ...:  (dim R(X)_d^H, dim R(Y)_d^H, dim (gr I(X)_d/(gr I(X)_d ∩ gr I(Y)_d))^H)
+     = [(3, 3, 0), (10, 10, 0), (19, 17, 0), (15, 8, 4), (1, 1, 1)]
+  [OK]    las dimensiones graduadas suman el número de órbitas (49 y 40): se agotan todos los grados
+  [OK]    (método 3) la inclusión falla en grado 4 a nivel H-invariante: dimensión 4 >= 1, por rangos exactos, sin usar h, g ni mu
+  (el JSON afirma que esa dimensión es 4; lo recalculado es 4)
+
+------------------------------------------------------------------------------
+5. Autocomprobación del método en casos conocidos (misma rutina de rangos)   [t = 17.7 s]
+------------------------------------------------------------------------------
+  Ternas por grado d = 1, 2, ...: (dim R(X)_d^H, dim R(Y)_d^H, dimensión del fallo),
+  con X = Pi_(b^a), Y = Pi_(a^b); se recorre hasta agotar las funciones en X y en Y.
+  Con H = (S_a)^b la prueba H-invariante equivale a la inclusión completa: la imagen
+  de gr I(X)_d en R(Y)_d es un S_n-submódulo, y todo irreducible de R(Y) = h_b[h_a]
+  (sumando directo de h_a^b) tiene invariantes no nulos bajo (S_a)^b.
+  (a,b) = (3,2), H = trivial: [(9, 9, 0), (5, 0, 0)]
+  (a,b) = (3,2), H = (S_3)^2: [(1, 1, 0)]
+  (a,b) = (4,2), H = (S_4)^2: [(1, 1, 0), (1, 1, 0)]
+  (a,b) = (5,2), H = (S_5)^2: [(1, 1, 0), (1, 1, 0)]
+  (a,b) = (6,2), H = (S_6)^2: [(1, 1, 0), (1, 1, 0), (1, 1, 0)]
+  (a,b) = (7,2), H = (S_7)^2: [(1, 1, 0), (1, 1, 0), (1, 1, 0)]
+  (a,b) = (3,2), H = (S_2)^3: [(3, 3, 0), (1, 0, 0)]
+  (a,b) = (4,2), H = (S_2)^4: [(6, 6, 0), (9, 3, 0), (1, 0, 0)]
+  (a,b) = (5,2), H = (S_2)^5: [(10, 10, 0), (35, 15, 0), (26, 0, 0), (1, 0, 0)]
+  [OK]    casos b = 2 (demostrados en el artículo), a = 3..7: el método da fallo 0 en todos los grados
+  inclusión invertida, n = 6 (gr I(Pi_(3^2)) ⊆ gr I(Pi_(2^3))?), H = trivial: [(9, 9, 0), (0, 5, 5)]
+  inclusión invertida, n = 6 (gr I(Pi_(3^2)) ⊆ gr I(Pi_(2^3))?), H = (S_2)^3: [(3, 3, 0), (0, 1, 1)]
+  inclusión invertida, n = 6 (gr I(Pi_(3^2)) ⊆ gr I(Pi_(2^3))?), H = (S_3)^2: [(1, 1, 0)]
+  [OK]    control: con la inclusión invertida el método SÍ detecta la violación; dimensiones 5, 1, 0 = dim S^(2,2,2) y sus invariantes bajo (S_2)^3 y (S_3)^2
+  (a,b) = (4,3), H = (S_4)^3: [(3, 3, 0), (10, 10, 0), (10, 8, 0), (1, 1, 0)]
+  (subproducto, no auditado con la redundancia del caso (5,3): el método no encuentra
+   violación para (4,3) en ningún grado.)
+
+------------------------------------------------------------------------------
+6. Conclusión   [t = 23.6 s]
+------------------------------------------------------------------------------
+  h = tau(h+g) con h+g en I(X)            =>  h en gr I(Pi_(3^5))
+  mu anula V_3(Y) y mu(h|_Y) != 0          =>  h fuera de gr I(Pi_(5^3))
+  => gr I(Pi_(3^5)) no está contenido en gr I(Pi_(5^3)), con a = 5 >= b = 3.
+  tiempo total: 23.6 s
+VEREDICTO: CONFIRMADO

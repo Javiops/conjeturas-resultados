@@ -1,0 +1,131 @@
+
+== 0. Lectura del objeto ==
+  fichero: contraejemplo.json
+  descripcion declarada: Arreglo central en R^4: hiperplanos x1=0, x2=0, x3=0, x1+x2+x3=0, x4=0 (vectores normales). Rango r=4, n=5.
+  objeto: 5 vectores normales en Z^4; H_i = {x en R^4 : n_i . x = 0}
+    H1: x1 = 0
+    H2: x2 = 0
+    H3: x3 = 0
+    H4: x1 + x2 + x3 = 0
+    H5: x4 = 0
+
+== 1. Hipotesis: arreglo central de hiperplanos distintos; rango y paridad ==
+  [OK] las 5 normales son no nulas: cada una define un hiperplano lineal (por el origen), luego el arreglo es CENTRAL
+  [OK] los hiperplanos son distintos dos a dos (ningun par de normales proporcionales): n = #A = 5
+  [OK] rango r = codim de la interseccion de todos los hiperplanos = 4 (eliminacion exacta propia) = 4 (sympy)
+  arreglo esencial (r = 4, dimension ambiente m = 4)
+  [OK] r = 4 es par y >= 4: se aplica la parte (2), con ciclotomico Phi_5 (n)
+
+== 2. Camaras: clasificacion exacta de los 2^n vectores de signos ==
+  circuito {H1,H2,H3,H4}: dependencia -1*n1 -1*n2 -1*n3 +1*n4 = 0
+  [OK] ningun vector de signos tiene a la vez punto testigo y certificado de Farkas
+  [OK] los 2^5 = 32 vectores de signos quedan clasificados: 28 realizables (punto testigo entero, rejilla |x_j| <= 3) y 4 no realizables (certificado de Farkas)
+    no realizable +++-+: lambda = (1, 1, 1, 1, 0)
+    no realizable +++--: lambda = (1, 1, 1, 1, 0)
+    no realizable ---++: lambda = (1, 1, 1, 1, 0)
+    no realizable ---+-: lambda = (1, 1, 1, 1, 0)
+  [OK] n. de camaras N = 28 = sum_B (-1)^(|B|-rango B) = 28 (Whitney-Zaslavsky)
+  [OK] el conjunto de camaras es cerrado por la antipoda C -> -C
+
+== 3. Grafo de topes T(A) y su metrica ==
+  [OK] adyacencia (camaras separadas por exactamente un hiperplano) construida de dos formas: coincide
+  [OK] T(A) es conexo (N = 28 vertices, |E| = 62 aristas)
+  [OK] la distancia del grafo (BFS propio y networkx) coincide con el n. de hiperplanos que separan en los 784 pares ordenados
+  [OK] diametro = n = 5 y d(C,-C) = n para toda camara
+  [OK] aristas a traves de cada H_i = n. de camaras de la restriccion A^{H_i} (Whitney): [12, 12, 12, 12, 14]; suma = |E| = 62
+
+== 4. Vertice-transitividad de T(A) ==
+  [OK] grados calculados de dos formas coinciden; suma de grados = 2|E| = 124
+    16 camaras con 4 paredes (grado 4)
+    12 camaras con 5 paredes (grado 5)
+    perfil de distancias (n. de vertices a distancia 0..5) (1, 4, 9, 9, 4, 1): 16 vertices
+    perfil de distancias (n. de vertices a distancia 0..5) (1, 5, 8, 8, 5, 1): 12 vertices
+  camaras (signos respecto de H1..H5, punto testigo propio, grado):
+    +++++  x = (1, 1, 1, 1)       grado 4
+    ++++-  x = (1, 1, 1, -1)      grado 4
+    ++-++  x = (1, 1, -1, 1)      grado 5
+    ++-+-  x = (1, 1, -1, -1)     grado 5
+    ++--+  x = (1, 1, -3, 1)      grado 4
+    ++---  x = (1, 1, -3, -3)     grado 4
+    +-+++  x = (1, -1, 1, 1)      grado 5
+    +-++-  x = (1, -1, 1, -1)     grado 5
+    +-+-+  x = (1, -3, 1, 1)      grado 4
+    +-+--  x = (1, -3, 1, -3)     grado 4
+    +--++  x = (3, -1, -1, 1)     grado 4
+    +--+-  x = (3, -1, -1, -3)    grado 4
+    +---+  x = (1, -1, -1, 1)     grado 5
+    +----  x = (1, -1, -1, -1)    grado 5
+    -++++  x = (-1, 1, 1, 1)      grado 5
+    -+++-  x = (-1, 1, 1, -1)     grado 5
+    -++-+  x = (-3, 1, 1, 1)      grado 4
+    -++--  x = (-3, 1, 1, -3)     grado 4
+    -+-++  x = (-1, 3, -1, 1)     grado 4
+    -+-+-  x = (-1, 3, -1, -3)    grado 4
+    -+--+  x = (-1, 1, -1, 1)     grado 5
+    -+---  x = (-1, 1, -1, -1)    grado 5
+    --+++  x = (-1, -1, 3, 1)     grado 4
+    --++-  x = (-1, -1, 3, -3)    grado 4
+    --+-+  x = (-1, -1, 1, 1)     grado 5
+    --+--  x = (-1, -1, 1, -1)    grado 5
+    ----+  x = (-1, -1, -1, 1)    grado 4
+    -----  x = (-1, -1, -1, -1)   grado 4
+  [OK] orbitas de Aut(T) por VF2 (automorfismos explicitos verificados): 2 orbitas de tamanos [12, 16], compatibles con grados y perfiles
+  [OK] enumeracion completa de Aut(T): |Aut| = 96; sus orbitas coinciden con las anteriores y sus tamanos dividen a |Aut|
+  [OK] certificado elemental: T(A) no es regular (grados [4, 5]) y todo grafo vertice-transitivo es regular; VF2 lo confirma
+  => T(A) NO es vertice-transitivo
+
+== 5. Magnitud Mag(A,q) = suma de las entradas de Z^{-1}, por cuatro vias ==
+  [OK] Z = (q^d(C,D)) es simetrica y Z(0) = I, luego det Z(0) = 1 != 0: Z es invertible sobre Q(q)
+  [OK] via 1 (sympy, Z w = 1 resuelto sobre Q(q) y comprobado): Mag = 4*(7*q**2 - 10*q + 7)/((q + 1)**3*(q**4 + 1))
+  [OK] via 2 (sistema cociente 2 x 2 por una particion equitativa de celdas [16, 12]; peso verificado en las 28 ecuaciones de Z w = 1): mismo resultado
+    peso en la celda de 16 vertices: (q**2 - q + 1)/((q + 1)**3*(q**4 + 1))
+    peso en la celda de 12 vertices: (q - 1)**2/((q + 1)**3*(q**4 + 1))
+  candidato a forma reducida:  P = 28*q**2 - 40*q + 28
+                               Q = q**7 + 3*q**6 + 3*q**5 + q**4 + q**3 + 3*q**2 + 3*q + 1
+  cota de grado: gr(Q*S - P*D) <= B = max((N-1)*diam + gr Q, N*diam + gr P) = 142
+  [OK] serie Mag = sum chi_l q^l: chi_0 = N = 28, chi_1 = -2|E| = -124, chi_2 = sum grado^2 - #{pares a distancia 2} = 316
+  [OK] via 3 (solo enteros): Q(q)*Mag(q) - P(q) = 0 modulo q^151 (> B): Mag = P/Q DEMOSTRADO
+    chi_0..chi_12 = [28, -124, 316, -604, 960, -1344, 1728, -2112, 2524, -3004, 3580, -4252, 4992]
+  [OK] via 4 (solo enteros, Bareiss propio): P(a)*det Z(a) + det Zb(a)*Q(a) = 0 en los 153 enteros a = -76..76 (> B): Mag = P/Q DEMOSTRADO otra vez
+  [OK] det Z simbolico (sympy) coincide con Bareiss en 153 enteros (> grado maximo 140): det Z = (q - 1)**64*(q + 1)**64*(q**2 + 1)**2*(q**4 + 1)**2
+  [OK] Q divide a det Z (como debe ocurrir si P/Q es la forma reducida)
+
+== 6. Forma reducida y divisibilidad por Phi_5 ==
+  [OK] mcd(P,Q) = 1 (Euclides propio sobre Q; sympy; resultante Res(P,Q) = 905969664 != 0): P/Q es la forma reducida y Q su denominador (unico salvo constante)
+  Mag(A,q) = P/Q = 4*(7*q**2 - 10*q + 7)/((q + 1)**3*(q**4 + 1))
+  factorizacion de Q sobre Q: Phi_2^3 * Phi_8
+  [OK] Phi_5(q) = q**4 + q**3 + q**2 + q + 1 (construccion propia = sympy; grado = phi(5) = 4)
+  [OK] resto de Q entre Phi_5: 3*q**2 + 5*q + 3 (division entera propia) = 3*q**2 + 5*q + 3 (sympy); Res(Q, Phi_5) = 1
+  [OK] certificado a mano: si Phi_5 | Q en Z[q], Phi_5(2) = 31 dividiria a Q(2) = 459; pero el resto es 25
+  [OK] mas fuerte: Phi_5 ni siquiera divide a det Z (resto no nulo), y Q | det Z
+  [OK] certificado modular independiente de la reduccion: det Z(zeta) != 0 (mod p) con zeta de orden 5, para (p, zeta, det) = [(11, 4, 1), (31, 2, 7), (41, 10, 1)]; luego Phi_5 no divide a det Z ni, por tanto, a Q
+  => Phi_5 NO divide a Q
+  ciclotomicos Phi_j (1 <= j <= 20) que dividen a Q: [2, 8]
+  (informativo) parte (3): (-1)^l chi_l >= 0 para todo l <= 150: True
+
+== 7. Estructura del objeto (informativo): componentes del matroide ==
+  componente {H1,H2,H3,H4}: n = 4, r = 3, 14 camaras, NO vertice-transitivo, Mag = 2*(7*q**2 - 10*q + 7)/((q + 1)**2*(q**4 + 1)); Phi_8 divide a su Q (la conjetura se cumple en este factor)
+  componente {H5}: n = 1, r = 1, 2 camaras, vertice-transitivo, Mag = 2/(q + 1)
+  [OK] suma de rangos = r, producto de n. de camaras = N y producto de magnitudes = Mag(A,q) (T(A) es el producto cartesiano de los grafos de los factores)
+  [AVISO] el arreglo es REDUCIBLE (producto de 2 arreglos). El enunciado recibido no exige irreducibilidad y el objeto cumple todas las hipotesis tal como estan escritas; pero si el articulo supone implicitamente arreglos irreducibles, este contraejemplo no se aplicaria
+
+== 8. Cotejo con los valores declarados en el fichero (informativo; no decide nada) ==
+  [OK] r declarado coincide con el recalculado
+  [OK] n declarado coincide con el recalculado
+  [OK] Mag declarado coincide con el recalculado
+  [OK] Q_reducido declarado coincide con el recalculado
+  [OK] vertex_transitivo declarado coincide con el recalculado
+  [OK] Phi_5_divide_Q declarado coincide con el recalculado
+  [OK] perfiles_distancia declarado coincide con el recalculado
+  [OK] topes_con_testigo declarado coincide con el recalculado
+
+== 9. Decision ==
+  hipotesis: arreglo central de n = 5 hiperplanos distintos en R^4, rango r = 4 (par, >= 4): parte (2)
+  lado izquierdo, 'T(A) no es vertice-transitivo': VERDADERO
+  lado derecho,   'Phi_5(q) divide a Q(q)':        FALSO
+  la equivalencia de la parte (2) FALLA para este objeto
+
+Avisos (no cambian el veredicto, pero hay que leerlos):
+  - el arreglo es REDUCIBLE (producto de 2 arreglos). El enunciado recibido no exige irreducibilidad y el objeto cumple todas las hipotesis tal como estan escritas; pero si el articulo supone implicitamente arreglos irreducibles, este contraejemplo no se aplicaria
+
+VEREDICTO: CONFIRMADO

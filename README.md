@@ -30,6 +30,9 @@ peer review. Corrections and reports of earlier resolutions are welcome as issue
 | **12.** [Liao–Precup–Shareshian’s conjecture on restricting the dot action to parabolic subgroups](results/liao-precup-shareshian-dot-action/) | Proved on paper for all $J$, given published facts on Hessenberg varieties; Lean proves the conditional statement | ⬜ |
 | **13.** [Abdoli Masinan–Ataiy–Mehrabiun–Rahmani’s conjecture on vertex-weighted graph burning](results/abdoli-masinan-et-al-weighted-burning/) | Disproved (a tree with 20 vertices, all weights 5: $b_w=11>10$) | ✅ |
 | **14.** [Maki’s conjecture on minimum subtraction sets with common P-positions](results/maki-subtraction-games-minimum-element/) | Disproved ($S=\{2,3\}$, the paper’s own example $W=5\mathbb N_0+\{0,1\}$) | ✅ |
+| **15.** [Koizumi–Liu’s conjecture on the magnitude of real hyperplane arrangements, part (2)](results/koizumi-liu-magnitude-arrangements/) | Part (2) disproved (r = 4; also for an irreducible arrangement); part (3) was already disproved by Koizumi | ✅ |
+| **16.** [Zhu’s orbit-harmonics containment conjecture, a strengthening of Foulkes’ conjecture](results/zhu-orbit-harmonics-containment/) | Disproved (a = 5, b = 3); Foulkes’ conjecture itself is not affected | ✅ |
+| **17.** [Lindzey’s conjecture on extremal p-singular families of GL_n(q)](results/lindzey-p-singular-families-gl/) | Characterization as written is false (minor, GL₂(𝔽₃)); the conjectured maximum size is still open | ✅ |
 
 | | Meaning |
 | :---: | :--- |

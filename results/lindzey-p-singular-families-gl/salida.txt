@@ -1,0 +1,216 @@
+
+==============================================================================
+0. OBJETO LEIDO DE contraejemplo.json (solo se usa la descripcion del objeto)
+==============================================================================
+  grupo declarado: 'GL_2(F_3)' ;  n = 2, q = 3, p = 3
+  familia_F1 = [[[1, 0], [0, 1]], [[1, 1], [0, 1]], [[2, 1], [0, 2]]]
+  familia_F2 = [[[1, 0], [0, 1]], [[1, 1], [0, 1]], [[2, 0], [2, 2]]]
+  [OK   ] el JSON contiene al menos una familia (encontradas: 2)
+
+==============================================================================
+1. HIPOTESIS DE LA CONJETURA SOBRE (n, q, p)
+==============================================================================
+  [OK   ] n, q, p son enteros
+  [OK   ] p = 3 es primo
+  [OK   ] q = 3 es potencia de p = 3 con exponente a >= 1
+         (q = p^a con a = 1)
+  [OK   ] n = 2 >= 2
+  [OK   ] q es primo, luego F_q = Z/qZ y la aritmetica modulo q es la del cuerpo (unico caso implementado en este verificador)
+  [ok   ] el rotulo 'grupo' del JSON coincide con GL_2(F_3)
+  [OK   ] todas las matrices de las familias son 2x2 con entradas enteras en {0..2}
+  [OK   ] |GL_2(F_3)| = 48 <= 2500: el grupo cabe en este verificador exhaustivo
+
+==============================================================================
+2. EL GRUPO G = GL_n(F_q) DESDE CERO Y SUS ELEMENTOS p-SINGULARES
+==============================================================================
+  [OK   ] |G| = 48 matrices invertibles (det != 0 <=> biyectiva en F_q^n) = prod(q^n - q^i) = 48
+  [OK   ] el neutro de la tabla es la matriz identidad
+         tabla 48x48: neutro unico, cuadrado latino, inversos bilaterales, asociatividad comprobada en las N^3 ternas
+  [OK   ] ordenes por tabla = ordenes por potencias de matrices, para los 48 elementos
+  [OK   ] todo orden divide a |G| (Lagrange)
+  distribucion de ordenes {orden: cuantos}: {1: 1, 2: 13, 3: 8, 4: 6, 6: 8, 8: 12}
+  elementos p-singulares (p | orden): 16 ;  p-regulares: 32
+  [OK   ] criterio (a): p-singular <=> no semisimple, es decir A^(q^2) != A
+  [OK   ] criterio (b): p-singular <=> g^m != 1 con m = |G|_{p'} = 16
+  [OK   ] criterio (c): Jordan g = g_s g_u (g_u unipotente, g_s semisimple, conmutan) y p-singular <=> g_u != 1
+  [OK   ] numero de elementos de orden potencia de p = 9 = q^(n^2-n) (teorema de Steinberg)
+  [OK   ] criterio (d), n=2: p-singular <=> exactamente 1 punto fijo en la recta proyectiva P^1(F_q) (4 puntos)
+  [OK   ] criterio (e), n=2: p-singular <=> no escalar y tr^2 - 4 det = 0 en F_q
+  [OK   ] numero de p-singulares = (q-1)(q^2-1) = 16 (escalar por unipotente no trivial)
+
+==============================================================================
+3. TAMANO MAXIMO DE UNA FAMILIA p-SINGULAR EN G  (= alpha de Gamma_{p'}(G))
+==============================================================================
+  Grafo Sigma: s ~ t <=> s != t y ord(s t^-1) divisible por p.  48 vertices, grados [16], 384 aristas.
+  Familia p-singular = clique de Sigma = conjunto independiente de Gamma_{p'}.
+  [OK   ] Sigma es regular de grado 16 = numero de elementos p-singulares
+  [OK   ] Sigma es exactamente el complementario de Gamma_{p'}(G) = Cay(G, p-regulares != 1)
+  Metodo 1 (enumeracion exhaustiva propia de TODAS las familias p-singulares):
+           numero de familias por tamano: {1: 48, 2: 384, 3: 1024}
+           tamano maximo = 3 ; familias de tamano maximo = 1024
+  [OK   ] metodo 1: no existe ninguna familia p-singular de tamano 4 o mayor
+  [OK   ] metodo 1: las 1024 familias maximas listadas son realmente p-singulares de tamano 3
+  [OK   ] metodo 2 (networkx.find_cliques): maximo = 3 y el MISMO conjunto de 1024 familias maximas
+  Metodo 3: subgrupo Q = <[[0,1],[1,0]], [[1,1],[1,2]]> de orden 16, todo el p-regular (es subgrupo: True).
+           Sus 3 clases laterales Qg parten G y dentro de cada una todos los cocientes s t^-1 son p-regulares,
+           luego una familia p-singular tiene a lo sumo un elemento en cada clase.
+  [OK   ] metodo 3 (certificado verificado par a par): tamano maximo <= 3 ; y hay familias de tamano 3
+  [OK   ] metodo 4 (ortools CP-SAT, estado OPTIMAL): maximo = 3 y su solucion es una familia valida
+  [OK   ] metodo 5 (pysat, Glucose3 y Minisat22): 'existe familia de tamano 3' es SAT (modelo comprobado) y 'tamano 4' es UNSAT
+  [OK   ] metodo 6: la relacion 'ord(s t^-1) divisible por p' recalculada sin tabla coincide con Sigma
+  [OK   ] metodo 6 (fuerza bruta): de los C(48,3) = 17296 subconjuntos, 1024 son familias p-singulares; de los C(48,4) = 194580, ninguno (0)
+  [OK   ] transitividad: #maximas * alpha = |G| * #(maximas que contienen I): 1024 * 3 = 48 * 64
+
+==============================================================================
+4. p-SUBGRUPOS DE SYLOW Y TRASLADADOS DOBLES g P h
+==============================================================================
+  P = unitriangulares superiores = { [[1,0],[0,1]], [[1,1],[0,1]], [[1,2],[0,1]] }
+  [OK   ] P es subgrupo y |P| = 3 = q^C(n,2) = 3 = parte p de |G| = 3  => P es p-Sylow
+  [OK   ] parte (VALOR) en este grupo: tamano maximo = 3 = q^C(n,2) = |Sylow_p| (esa parte NO se refuta)
+  [OK   ] los subgrupos de orden 3 hallados directamente (4) = conjugados de P (4)
+  [OK   ] {g P h} = clases a derecha de los Sylow = clases a izquierda = {g P' h : P' Sylow}: 64 conjuntos distintos
+  [OK   ] #trasladados dobles = #Sylow * |G|/|P| = 4 * 16 = 64
+  [OK   ] los trasladados dobles que contienen a I son los 4 subgrupos de Sylow (solo elementos de orden potencia de p)
+  [OK   ] todo trasladado doble es una familia p-singular de tamano maximo (inclusion facil de (UNICIDAD))
+
+==============================================================================
+5. LAS FAMILIAS DEL JSON
+==============================================================================
+
+  --- familia_F1 ---
+  F = { [[1,0],[0,1]], [[1,1],[0,1]], [[2,1],[0,2]] }
+  [OK   ] las 3 matrices son 2x2 sobre {0..2} con det != 0: pertenecen a G
+  [OK   ] las matrices son distintas dos a dos
+  ordenes de sus elementos: [1, 3, 6]
+    s = [[1,0],[0,1]]  t = [[1,1],[0,1]]  s*t^-1 = [[1,2],[0,1]]  orden 3  (3 | orden: SI)
+    s = [[1,0],[0,1]]  t = [[2,1],[0,2]]  s*t^-1 = [[2,2],[0,2]]  orden 6  (3 | orden: SI)
+    s = [[1,1],[0,1]]  t = [[1,0],[0,1]]  s*t^-1 = [[1,1],[0,1]]  orden 3  (3 | orden: SI)
+    s = [[1,1],[0,1]]  t = [[2,1],[0,2]]  s*t^-1 = [[2,1],[0,2]]  orden 6  (3 | orden: SI)
+    s = [[2,1],[0,2]]  t = [[1,0],[0,1]]  s*t^-1 = [[2,1],[0,2]]  orden 6  (3 | orden: SI)
+    s = [[2,1],[0,2]]  t = [[1,1],[0,1]]  s*t^-1 = [[2,2],[0,2]]  orden 6  (3 | orden: SI)
+  [OK   ] HIPOTESIS: F es p-singular, s*t^-1 tiene orden divisible por p para todo s != t (calculo matricial directo)
+  [OK   ] lo mismo por la tabla del grupo y con los demas criterios de p-singularidad; F es clique de Sigma
+  [OK   ] |F| = 3 = tamano maximo = 3 = |Sylow_p| = q^C(n,2) = 3: F es extremal
+  [OK   ] F figura en la lista exhaustiva de las 1024 familias maximas
+  [OK   ] (i) F no esta entre los 64 conjuntos g P h enumerados por fuerza bruta (ni entre las clases laterales de ningun Sylow)
+         testigo: a = [[1,1],[0,1]], b = [[1,0],[0,1]], c = [[1,1],[0,1]]  =>  a b^-1 c = [[1,2],[0,1]] no esta en F
+  [OK   ] (ii) F no es cerrada bajo (a,b,c) -> a b^-1 c, luego no es clase lateral de ningun subgrupo
+  [OK   ] (iii) ni F f^-1 ni f^-1 F son subgrupos, para ningun f de F
+  [OK   ] (iv) F contiene a I; un g P h que contiene a I es un Sylow (p-grupo), pero F tiene un elemento de orden [6]
+  ==> familia_F1 es una familia p-singular de tamano maximo que NO es trasladado doble de un Sylow.
+
+  --- familia_F2 ---
+  F = { [[1,0],[0,1]], [[1,1],[0,1]], [[2,0],[2,2]] }
+  [OK   ] las 3 matrices son 2x2 sobre {0..2} con det != 0: pertenecen a G
+  [OK   ] las matrices son distintas dos a dos
+  ordenes de sus elementos: [1, 3, 6]
+    s = [[1,0],[0,1]]  t = [[1,1],[0,1]]  s*t^-1 = [[1,2],[0,1]]  orden 3  (3 | orden: SI)
+    s = [[1,0],[0,1]]  t = [[2,0],[2,2]]  s*t^-1 = [[2,0],[1,2]]  orden 6  (3 | orden: SI)
+    s = [[1,1],[0,1]]  t = [[1,0],[0,1]]  s*t^-1 = [[1,1],[0,1]]  orden 3  (3 | orden: SI)
+    s = [[1,1],[0,1]]  t = [[2,0],[2,2]]  s*t^-1 = [[0,2],[1,2]]  orden 3  (3 | orden: SI)
+    s = [[2,0],[2,2]]  t = [[1,0],[0,1]]  s*t^-1 = [[2,0],[2,2]]  orden 6  (3 | orden: SI)
+    s = [[2,0],[2,2]]  t = [[1,1],[0,1]]  s*t^-1 = [[2,1],[2,0]]  orden 3  (3 | orden: SI)
+  [OK   ] HIPOTESIS: F es p-singular, s*t^-1 tiene orden divisible por p para todo s != t (calculo matricial directo)
+  [OK   ] lo mismo por la tabla del grupo y con los demas criterios de p-singularidad; F es clique de Sigma
+  [OK   ] |F| = 3 = tamano maximo = 3 = |Sylow_p| = q^C(n,2) = 3: F es extremal
+  [OK   ] F figura en la lista exhaustiva de las 1024 familias maximas
+  [OK   ] (i) F no esta entre los 64 conjuntos g P h enumerados por fuerza bruta (ni entre las clases laterales de ningun Sylow)
+         testigo: a = [[1,1],[0,1]], b = [[2,0],[2,2]], c = [[1,1],[0,1]]  =>  a b^-1 c = [[0,2],[1,0]] no esta en F
+  [OK   ] (ii) F no es cerrada bajo (a,b,c) -> a b^-1 c, luego no es clase lateral de ningun subgrupo
+  [OK   ] (iii) ni F f^-1 ni f^-1 F son subgrupos, para ningun f de F
+  [OK   ] (iv) F contiene a I; un g P h que contiene a I es un Sylow (p-grupo), pero F tiene un elemento de orden [6]
+  ==> familia_F2 es una familia p-singular de tamano maximo que NO es trasladado doble de un Sylow.
+
+==============================================================================
+6. RECUENTO GLOBAL: LA PARTE (UNICIDAD) EN ESTE GRUPO
+==============================================================================
+  familias p-singulares de tamano maximo (3): 1024 ;  de ellas contienen a I: 64
+  trasladados dobles de Sylow:               64 ;  de ellos contienen a I: 4
+  [OK   ] el conjunto de familias maximas NO coincide con el de trasladados dobles (1024 > 64): (UNICIDAD) es falsa en GL_2(F_3)
+  [OK   ] todas las familias del JSON estan en (maximas) \ (trasladados dobles)
+
+==============================================================================
+7. ROBUSTEZ FRENTE A OTRAS LECTURAS DEL ENUNCIADO (informativo, no decide)
+==============================================================================
+  [ok   ] 7a. convenio s^-1*t: maximo = 3, 1024 familias maximas; las del JSON siguen siendo p-singulares, maximas y no trasladados dobles
+  [ok   ] 7b. si las matrices se leyeran por columnas (transpuestas), la conclusion es la misma
+  7c. familias p-singulares maximales por inclusion, por tamano: {3: 1024}
+  [ok   ] 7c. las familias del JSON tambien son maximales por inclusion (la lectura 'extremal = maximal' no las salva)
+  [ok   ] 7d. el centro de G son las 2 matrices escalares; G/Z = PGL_2(F_3) tiene orden 24
+      PGL: tamano maximo = 3, |Sylow_p| = 3, familias maximas = 128, de ellas clases laterales de Sylow = 32
+  [ok   ] 7d. estructura: #maximas(G) = #maximas(PGL) * |Z|^alpha = 128 * 2^3 (Gamma_{p'}(G) es Gamma_{p'}(PGL) inflado por el centro)
+      imagen de familia_F1 en PGL: 3 clases distintas, familia p-singular maxima en PGL: SI, clase lateral de un Sylow de PGL: SI
+      imagen de familia_F2 en PGL: 3 clases distintas, familia p-singular maxima en PGL: SI, clase lateral de un Sylow de PGL: NO
+  [ok   ] 7d. al menos una familia (familia_F2) sigue siendo contraejemplo modulo el centro, es decir en PGL
+  7e. LECTURA ESTRICTA (s t^-1 de orden potencia de p, en vez de orden divisible por p):
+      tamano maximo = 3 ; familias maximas = 64 ; trasladados dobles = 64 ; coinciden: SI
+      familias del JSON que cumplen la lectura estricta: ninguna
+      ATENCION: con la lectura estricta el objeto NO seria contraejemplo y (UNICIDAD) se cumpliria en este grupo.
+      El enunciado recibido define 'p-singular' como 'orden divisible por p' (lectura usada para el veredicto).
+      Lectura estricta en PGL (modulo el centro): maximo = 3 ; familias maximas = 128 ; clases laterales de Sylow = 32 ;
+      familias del JSON cuya imagen es familia estricta maxima y no clase lateral en PGL: ['familia_F2']
+  7f. (UNICIDAD) MODULO EL CENTRO, en PGL_2(F_r) para primos r pequenos (construccion directa de PGL):
+      PGL_2(F_2): orden 6, maximo 2, |Sylow_2| 2, familias maximas 9, clases laterales de Sylow 9  => (UNICIDAD) modulo el centro SE CUMPLE
+      PGL_2(F_3): orden 24, maximo 3, |Sylow_3| 3, familias maximas 128, clases laterales de Sylow 32  => (UNICIDAD) modulo el centro FALLA
+  [ok   ] 7f. la construccion directa de PGL_2(F_3) reproduce los numeros del cociente G/Z de 7d
+      PGL_2(F_5): orden 120, maximo 5, |Sylow_5| 5, familias maximas 144, clases laterales de Sylow 144  => (UNICIDAD) modulo el centro SE CUMPLE
+      PGL_2(F_7): orden 336, maximo 7, |Sylow_7| 7, familias maximas 384, clases laterales de Sylow 384  => (UNICIDAD) modulo el centro SE CUMPLE
+  7g. lectura estricta en GL_2(F_5): maximo 5, familias maximas 576, trasladados dobles 576, coinciden: SI
+
+==============================================================================
+8. COHERENCIA CON LA COTA DE HAEMERS/STEINBERG q^(n^2-n) DEL ARTICULO (informativo)
+==============================================================================
+  [ok   ] St = (puntos fijos en P^1) - 1 es un caracter irreducible no trivial de grado q (St(1) = 3, suma = 0, suma de cuadrados = |G|)
+  [ok   ] St(g) = 0 <=> g es p-singular (orden divisible por p): es la definicion usada aqui
+  [ok   ] rango exacto de M = [St(s t^-1)] = 9 = q^(n^2-n) = 9 (cota de Haemers del articulo)
+  [ok   ] tamano maximo 3 <= cota de Haemers 9
+  [ok   ] M restringida a cada familia del JSON es q*Identidad: son familias a las que se aplica el argumento del articulo
+
+==============================================================================
+9. CONSTRUCCION POR ESCALARES EN ESTE GRUPO: F = { z_s * s : s en P } (informativo)
+==============================================================================
+  4 elecciones de escalares (z_I = 1): 4 dan familias p-singulares maximas; 3 no son trasladados dobles (todas salvo z = 1)
+  [ok   ] la construccion por escalares funciona en este grupo como se afirma
+  familia_F1 es de este tipo (escalares por elementos de P): SI
+  familia_F2 es de este tipo (escalares por elementos de P): NO
+
+==============================================================================
+10. CONTROLES POSITIVOS DEL VERIFICADOR (grupos donde (UNICIDAD) deberia cumplirse)
+==============================================================================
+  GL_2(F_2) (= S_3, p = 2): |G| = 6, maximo = 2, |P| = 2, maximas = 9, trasladados dobles = 9
+  [OK   ] control GL_2(F_2): el verificador encuentra que (UNICIDAD) SE CUMPLE (9 familias maximas = 9 trasladados dobles), como se demuestra a mano en S_3
+  GL_3(F_2) (p = 2): |G| = 168, maximo = 8, |P| = 8, maximas = 441 (con I: 21), trasladados dobles = 441
+  [OK   ] control GL_3(F_2): maximo = 8 = |Sylow_2| (dos metodos coinciden)
+  [ok   ] control GL_3(F_2): (UNICIDAD) SE CUMPLE (familias maximas = trasladados dobles; 21 contienen a I), como dice el JSON en 'otros_datos'
+
+==============================================================================
+11. COTEJO CON LOS NUMEROS ALMACENADOS EN EL JSON (no se han usado para nada)
+==============================================================================
+  [ok   ] F1_es_gPh: almacenado False, recalculado False
+  [ok   ] F2_es_gPh: almacenado False, recalculado False
+  [ok   ] familias_maximas_que_contienen_I: almacenado 64, recalculado 64
+  [ok   ] imagen_de_F1_en_PGL_2(3)_es_clase_lateral_de_Sylow: almacenado True, recalculado True
+  [ok   ] imagen_de_F2_en_PGL_2(3)_es_clase_lateral_de_Sylow: almacenado False, recalculado False
+  [ok   ] orden_de_Sylow_3: almacenado 3, recalculado 3
+  [ok   ] tamano_de_F1_y_F2: almacenado 3, recalculado 3
+  [ok   ] tamano_maximo_de_familia_3_singular_en_GL_2(3): almacenado 3, recalculado 3
+  [ok   ] trasladados_dobles_gPh_que_contienen_I: almacenado 4, recalculado 4
+  [ok   ] ordenes almacenados de familia_F1 (almacenado/recalculado): u*I^-1: 3/3; (-u^2)*I^-1: 6/6; u*(-u^2)^-1: 6/6; (-u^2)*u^-1: 6/6
+  [ok   ] ordenes almacenados de familia_F2 (almacenado/recalculado): u*I^-1: 3/3; w*I^-1: 6/6; u*w^-1: 3/3; w*u^-1: 3/3
+  NO verificado por este script: 'familia_infinita' para otros (n, q) y el dato de PGL_3(3) de 'otros_datos'.
+
+==============================================================================
+12. RESUMEN
+==============================================================================
+  Grupo: GL_2(F_3), |G| = 48, p = 3.
+  Tamano maximo de una familia p-singular: 3 = q^C(n,2) = |Sylow_p|  (6 metodos exactos).
+  Familias p-singulares de tamano maximo: 1024 ; trasladados dobles de Sylow: 64.
+  familia_F1: p-singular, de tamano maximo y NO trasladado doble: SI
+  familia_F2: p-singular, de tamano maximo y NO trasladado doble: SI
+  Alcance: se refuta SOLO la parte (UNICIDAD) (caracterizacion de las familias extremales) con la
+  definicion del enunciado recibido (p-singular = orden divisible por p).  La parte (VALOR)
+  (maximo = q^C(n,2)) se cumple en este grupo y no queda refutada.
+  Avisos no decisivos: 0
+  Tiempo: 3.1 s
+
+VEREDICTO: CONFIRMADO

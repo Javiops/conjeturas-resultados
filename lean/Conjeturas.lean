@@ -55,3 +55,15 @@ import Conjeturas.Arxiv26120378601.EnunciadoB
 import Conjeturas.Arxiv26120378601.ComprobacionesB
 import Conjeturas.Arxiv26120378601.Equivalencia
 import Conjeturas.Arxiv26120378601.Resultado
+import Conjeturas.Arxiv26040371801.Enunciado
+import Conjeturas.Arxiv26040371801.EnunciadoB
+import Conjeturas.Arxiv26040371801.Equivalencia
+import Conjeturas.Arxiv26040371801.Resultado
+import Conjeturas.Arxiv26021262301.Enunciado
+import Conjeturas.Arxiv26021262301.EnunciadoB
+import Conjeturas.Arxiv26021262301.Equivalencia
+import Conjeturas.Arxiv26021262301.Resultado
+import Conjeturas.Arxiv26011261302.Enunciado
+import Conjeturas.Arxiv26011261302.EnunciadoB
+import Conjeturas.Arxiv26011261302.Equivalencia
+import Conjeturas.Arxiv26011261302.Resultado
